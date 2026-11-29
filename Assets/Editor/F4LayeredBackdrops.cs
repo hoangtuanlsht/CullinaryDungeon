@@ -20,9 +20,14 @@ public static class F4LayeredBackdrops
     const string ScenePath = "Assets/Scenes/FourthFloorScene.unity";
     const string RootName = "______SceneBG2_F4_____";
     const string OldSceneRoot = "______SceneBG_F4_____";      // ảnh the_drowned cũ ở khu D
-    const string Lake = "Assets/Resouces/F4/TrenMatNuoc_v2/F4_BG2_";
-    const string Sea = "Assets/Resouces/F4/DuoiNuoc_v2/F4_BG2_";
-    const string Pillar = "Assets/Resouces/F4/TrongCot_v2/F4_BG2_";
+    const string Lake = "Assets/BackGround/FourthFloor/F4/TrenMatNuoc_v2/F4_BG2_";
+    const string Sea = "Assets/BackGround/FourthFloor/F4/DuoiNuoc_v2/F4_BG2_";
+    const string Pillar = "Assets/BackGround/FourthFloor/F4/TrongCot_v2/F4_BG2_";
+    // Lớp tiền cảnh (đè lên tile + nhân vật): ảnh bóng tối, PPU 16 = đúng cỡ điểm ảnh tile
+    const string FG = "Assets/BackGround/FourthFloor/TienCanh/F4_FG_";
+    const float FgPPU = 16f;
+    const float FgZ = -0.3f * D;          // gần camera hơn tile → trôi nhanh hơn tile
+    const int FgOrder = 50;
     const float PPU = 17.1f;          // 188 px ≈ 11 ô
     const float D = 18.7f;            // khoảng cách camera = 5 / tan(15°)
     const float HalfH = 5f, HalfW = 5f * 16f / 9f;   // nửa khung hình ở mặt phẳng địa hình (16:9)
@@ -43,12 +48,18 @@ public static class F4LayeredBackdrops
     };
 
     static Material mat;
+    static int fgLayerId; static string fgLayerName;
+    static List<Bounds> glows;
+    static UnityEngine.Tilemaps.Tilemap ground;
+    static int fgCount, fgSidesSkipped, fgMasks;
     static List<string> log;
     static int sprites;
 
     [MenuItem("Tools/Culinaria/F4 Layered Backdrops (v2)")]
     public static void Run()
     {
+        const string backup = "Assets/Scenes/Backup/FourthFloorScene_2026-11-29_beforeFG.unity";
+        if (AssetDatabase.LoadAssetAtPath<SceneAsset>(backup) == null && AssetDatabase.CopyAsset(ScenePath, backup)) Debug.Log("[F4Bg2] Sao lưu scene → " + backup);
         var scene = SceneManager.GetSceneByName(SceneName);
         bool opened = false;
         if (!scene.IsValid() || !scene.isLoaded) { scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Additive); opened = true; }
@@ -71,6 +82,7 @@ public static class F4LayeredBackdrops
         var oldBgRoot = scene.GetRootGameObjects().FirstOrDefault(g => g.name == "______Background_____");
         mat = oldBgRoot ? oldBgRoot.GetComponentsInChildren<SpriteRenderer>(true).Where(s => s.name != "BG_Dark_FullMap").Select(s => s.sharedMaterial).FirstOrDefault(m => m != null) : null;
         log.Add("Material: " + (mat ? mat.name : "mặc định"));
+        InitForeground(scene);
 
         var rooms = scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<Room>(true)).ToList();
         foreach (var (roomName, zone, light, landmark) in Rooms)
@@ -85,6 +97,7 @@ public static class F4LayeredBackdrops
                 case Zone.Sea: BuildSea(bg.transform, R, light, landmark); break;
                 case Zone.Pillar: BuildPillar(bg.transform, R); break;
             }
+            if (!roomName.StartsWith("F4_H") && roomName != "F4_CUR") BuildForeground(bg.transform, R, zone);
 
             var so = new SerializedObject(room);
             var p = so.FindProperty("background");
@@ -110,6 +123,7 @@ public static class F4LayeredBackdrops
         var drowned = scene.GetRootGameObjects().FirstOrDefault(g => g.name == OldSceneRoot);
         if (drowned != null && drowned.activeSelf) { drowned.SetActive(false); log.Add("Tắt " + OldSceneRoot + " (ảnh the_drowned cũ ở khu D)"); }
 
+        log.Add($"Tiền cảnh: {fgCount} mảnh (layer {fgLayerName}, order {FgOrder}), bỏ {fgSidesSkipped} khối bên vì có cửa, {fgMasks} vùng che vệt sáng");
         Debug.Log($"[F4Bg2] {sprites} ảnh nền cho {Rooms.Length} phòng. " + string.Join(" | ", log));
     }
 
@@ -345,6 +359,135 @@ public static class F4LayeredBackdrops
         return (all.FirstOrDefault(x => x.name == nm + "_top"), all.FirstOrDefault(x => x.name == nm + "_bot"));
     }
 
+
+    // ---------------- Tiền cảnh ----------------
+    static void InitForeground(Scene scene)
+    {
+        fgCount = fgSidesSkipped = fgMasks = 0;
+        // sorting layer cao nhất (trừ UI/HUD) để nằm trước nhân vật
+        var layers = SortingLayer.layers.Where(l => !l.name.ToUpper().Contains("UI") && !l.name.ToUpper().Contains("HUD") && !l.name.ToUpper().Contains("FOG")).ToArray();
+        log.Add("Sorting layers: " + string.Join(",", SortingLayer.layers.Select(l => l.name)));
+        var top = layers.Length > 0 ? layers[layers.Length - 1] : SortingLayer.layers[0];
+        fgLayerId = top.id; fgLayerName = top.name;
+        var roots = scene.GetRootGameObjects();
+        ground = roots.SelectMany(r => r.GetComponentsInChildren<UnityEngine.Tilemaps.Tilemap>(true)).FirstOrDefault(t => t.name == "F4_Ground");
+        // mọi vệt sáng chuyển phòng: hầm, lỗ trần/sàn, RoomGlow người dùng đặt
+        glows = new List<Bounds>();
+        foreach (var t in roots.SelectMany(r => r.GetComponentsInChildren<Transform>(true)))
+        {
+            bool isGlow = t.name.StartsWith("RoomGlow") || (t.parent != null && (t.parent.name == "______TunnelGlow_____" || t.parent.name == "______HoleGlow_____"));
+            if (!isGlow) continue;
+            var sr = t.GetComponentInChildren<SpriteRenderer>(true);
+            glows.Add(sr != null ? sr.bounds : new Bounds(t.position, new Vector3(3f, 3f, 0f)));
+        }
+        log.Add($"{glows.Count} vệt sáng chuyển phòng");
+    }
+
+    static void BuildForeground(Transform bg, Rect R, Zone zone)
+    {
+        string a = zone == Zone.Lake ? "Lake_" : zone == Zone.Sea ? "Sea_" : "Pillar_";
+        var top = zone == Zone.Pillar ? null : LoadFg(FG + a + "Top");
+        var bot = zone == Zone.Pillar ? null : LoadFg(FG + a + "Bottom");
+        var side = zone == Zone.Sea ? null : LoadFg(FG + a + "SideLeft");
+        float k = (D + FgZ) / D;
+        var grp = Group(bg, "FG_TienCanh", R, FgZ);
+        // dải trượt ngang nhanh hơn tile nên phải phủ dư hai bên theo bề ngang phòng
+        float spill = Mathf.Max(HalfW, (R.width / 2f - HalfW) * (1f / k - 1f)) + 2f;
+        if (top != null) FgStrip(grp, top, R, EdgeY(R, R.yMax, k) - top.bounds.size.y / 2f, spill);
+        if (bot != null) FgStrip(grp, bot, R, EdgeY(R, R.yMin, k) + bot.bounds.size.y / 2f, spill);
+        if (side != null)
+        {
+            float w = side.bounds.size.x, h = side.bounds.size.y;
+            foreach (bool left in new[] { true, false })
+            {
+                if (HasDoor(R, left)) { fgSidesSkipped++; continue; }
+                float x = left ? EdgeX(R, R.xMin, k) + w / 2f : EdgeX(R, R.xMax, k) - w / 2f;
+                if (zone == Zone.Pillar)
+                {
+                    // cột cao: chồng theo chiều dọc, lật dọc xen kẽ để mép khớp
+                    float y0 = EdgeY(R, R.yMin, k), y1 = EdgeY(R, R.yMax, k);
+                    int rows = Mathf.Max(1, Mathf.CeilToInt((y1 - y0) / h - 0.01f));
+                    for (int i = 0; i < rows; i++) FgPiece(grp, side, R, x, y0 + h * (i + 0.5f), !left, i % 2 == 1);
+                }
+                else FgPiece(grp, side, R, x, EdgeY(R, R.yMin, k) + h / 2f, !left, false);
+            }
+        }
+        // Che tiền cảnh ở các vệt sáng chuyển phòng (mặt nạ đặt ở mặt phẳng tile, che theo vị trí trên màn hình)
+        var masks = new GameObject("FG_ChoVetSang").transform; masks.SetParent(bg, false);
+        var maskSprite = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/UISprite.psd");
+        var area = new Bounds(R.center, new Vector3(R.width + 6f, R.height + 6f, 1f));
+        foreach (var g in glows)
+        {
+            var c = new Vector3(g.center.x, g.center.y, 0f);
+            if (!area.Contains(c)) continue;
+            var m = new GameObject("Mask").AddComponent<SpriteMask>();
+            m.transform.SetParent(masks, false);
+            m.transform.position = c;
+            m.sprite = maskSprite;
+            var ss = maskSprite.bounds.size;
+            m.transform.localScale = new Vector3((g.size.x + 4f) / ss.x, (g.size.y + 4f) / ss.y, 1f);
+            fgMasks++;
+        }
+    }
+
+    static void FgStrip(Transform grp, Sprite sp, Rect R, float y, float spill)
+    {
+        float w = sp.bounds.size.x;
+        int n = Mathf.Max(1, Mathf.CeilToInt((R.width + 2f * spill) / w));
+        float x0 = R.center.x - n * w / 2f;
+        for (int i = 0; i < n; i++) FgPiece(grp, sp, R, x0 + w * (i + 0.5f), y, i % 2 == 1, false);
+    }
+
+    static void FgPiece(Transform grp, Sprite sp, Rect R, float x, float y, bool fx, bool fy)
+    {
+        var go = new GameObject(sp.name);
+        go.transform.SetParent(grp, false);
+        go.transform.localPosition = new Vector3(x - R.center.x, y - R.center.y, 0f);
+        var r = go.AddComponent<SpriteRenderer>();
+        r.sprite = sp; r.flipX = fx; r.flipY = fy;
+        r.sortingLayerID = fgLayerId; r.sortingOrder = FgOrder;
+        r.maskInteraction = SpriteMaskInteraction.VisibleOutsideMask;
+        if (mat != null) r.sharedMaterial = mat;
+        fgCount++; sprites++;
+    }
+
+    /// Mép phòng có lối đi ngang (≥3 ô trống liền nhau ở cột sát mép) → không đặt khối che bên đó.
+    static bool HasDoor(Rect R, bool left)
+    {
+        if (ground == null) return false;
+        int x0 = left ? Mathf.FloorToInt(R.xMin) : Mathf.CeilToInt(R.xMax) - 1;
+        foreach (int x in new[] { x0, left ? x0 + 1 : x0 - 1 })
+        {
+            int run = 0;
+            for (int y = Mathf.FloorToInt(R.yMin); y < Mathf.CeilToInt(R.yMax); y++)
+            {
+                run = ground.HasTile(new Vector3Int(x, y, 0)) ? 0 : run + 1;
+                if (run >= 3) return true;
+            }
+        }
+        return false;
+    }
+
+    static Sprite LoadFg(string pathNoExt)
+    {
+        string path = pathNoExt + ".png";
+        var ti = AssetImporter.GetAtPath(path) as TextureImporter;
+        if (ti == null) { log.Add("Không có " + path); return null; }
+        var set = new TextureImporterSettings(); ti.ReadTextureSettings(set);
+        if (set.textureType != TextureImporterType.Sprite || !Mathf.Approximately(set.spritePixelsPerUnit, FgPPU) || set.spriteMode != (int)SpriteImportMode.Single
+            || set.filterMode != FilterMode.Point || ti.textureCompression != TextureImporterCompression.Uncompressed)
+        {
+            set.textureType = TextureImporterType.Sprite; set.spriteMode = (int)SpriteImportMode.Single;
+            set.spritePixelsPerUnit = FgPPU; set.filterMode = FilterMode.Point; set.mipmapEnabled = false;
+            set.alphaIsTransparency = true; set.spriteAlignment = (int)SpriteAlignment.Center; set.spriteMeshType = SpriteMeshType.Tight;
+            set.wrapMode = TextureWrapMode.Clamp;
+            ti.SetTextureSettings(set);
+            ti.textureCompression = TextureImporterCompression.Uncompressed;
+            ti.SaveAndReimport();
+            log.Add("Chỉnh import " + System.IO.Path.GetFileName(path));
+        }
+        return AssetDatabase.LoadAssetAtPath<Sprite>(path);
+    }
 
     static Sprite Load(string pathNoExt)
     {

@@ -34,7 +34,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -43,7 +43,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -69,10 +69,10 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 3
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -121,7 +121,2527 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites: []
+    sprites:
+    - serializedVersion: 2
+      name: bubbles-clear_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1008
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdeb918485fc8e7d0800000000000000
+      internalID: -2888831182884454692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_1
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 1008
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3be8f3330d8073ef0800000000000000
+      internalID: -128624374050746701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_2
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 1008
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b880b50cdc767b80800000000000000
+      internalID: -8397387170755606346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_3
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 1008
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a32f9df031f31e6c0800000000000000
+      internalID: -4115939233337052614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_4
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 1008
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7f87a088ba10e6f0800000000000000
+      internalID: -657496165861322881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_5
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 1008
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ea665e41f61bca80800000000000000
+      internalID: -8445631450546017565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_6
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 1008
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 139d75bbbba6cb590800000000000000
+      internalID: -7657127911902160591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_7
+      rect:
+        serializedVersion: 2
+        x: 728
+        y: 1008
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fe3d10b69367b620800000000000000
+      internalID: 2789807993030262518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_8
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 1008
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69f1e2c9a05d0ffe0800000000000000
+      internalID: -1157190862687559786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_9
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 1008
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61116a33647ca3520800000000000000
+      internalID: 2682675632380711190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_10
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 1008
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3fd484528ccb01e0800000000000000
+      internalID: -2230464330296139974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_11
+      rect:
+        serializedVersion: 2
+        x: 1144
+        y: 1008
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2e7f9fd7b0d00730800000000000000
+      internalID: 3963397160235400749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 896
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a8ee27ec350246d0800000000000000
+      internalID: -3007835841995282267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_13
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 896
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1034ff017d5e6c860800000000000000
+      internalID: 7549974537199108865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_14
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 896
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d5be0a8313f2f6f0800000000000000
+      internalID: -652191730769152554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_15
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 896
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2f9403488d7e8ea0800000000000000
+      internalID: -5868615240223776979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_16
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 896
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b6b32b8dac572f50800000000000000
+      internalID: 6856550858128340662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_17
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 896
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a05ee7beb09d459d0800000000000000
+      internalID: -2786363624216664822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_18
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 896
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91b09cb21e74877d0800000000000000
+      internalID: -2920505325921957095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_19
+      rect:
+        serializedVersion: 2
+        x: 728
+        y: 896
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47608c26a216ba5a0800000000000000
+      internalID: -6509002001760123276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_20
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 896
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1fa8ca81bc7be330800000000000000
+      internalID: 3741221017440792347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_21
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 896
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 089ac91d14a1e52e0800000000000000
+      internalID: -2135240303335134848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_22
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 896
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 080c2eee2ba1cc810800000000000000
+      internalID: 1786832507973582976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_23
+      rect:
+        serializedVersion: 2
+        x: 1144
+        y: 896
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2ac3179c304a3760800000000000000
+      internalID: 7438328363532667438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 784
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5ee6ffa4aa633850800000000000000
+      internalID: 6355540754709278303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_25
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 784
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3a578789f55e1280800000000000000
+      internalID: -9070718069268587970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_26
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 784
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a78b2d31698981e0800000000000000
+      internalID: -2195072292635310173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_27
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 784
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 074043a6d7c62df60800000000000000
+      internalID: 8057621969227744368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_28
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 784
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 273c7b02c586ac160800000000000000
+      internalID: 7046559311869756274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_29
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 784
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e6c44a3d4a28b0c0800000000000000
+      internalID: -4559848111534192920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_30
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 784
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64b673116204b1470800000000000000
+      internalID: 8366351265012607814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_31
+      rect:
+        serializedVersion: 2
+        x: 728
+        y: 784
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0df033c969536f9c0800000000000000
+      internalID: -3893865906833256496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_32
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 784
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3be70e128f68e39f0800000000000000
+      internalID: -486803309431062861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_33
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 784
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e02d225039936df0800000000000000
+      internalID: -188138326603259671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_34
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 784
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67e81dc796bcae330800000000000000
+      internalID: 3741026094410731126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_35
+      rect:
+        serializedVersion: 2
+        x: 1144
+        y: 784
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5edfa189927d6d10800000000000000
+      internalID: 2120477003192720989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_36
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 672
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bc75f076bde2b970800000000000000
+      internalID: 8769332792278744241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_37
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 672
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6ab86ab65039f5c0800000000000000
+      internalID: -4181257629984048529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_38
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 672
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd921a11adfd3f4c0800000000000000
+      internalID: -4254811095243347491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_39
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 672
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d3504a911a432030800000000000000
+      internalID: 3468697577468220371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_40
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 672
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07dafd09339fa2cf0800000000000000
+      internalID: -276134427260637840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_41
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 672
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf75aea77679d2440800000000000000
+      internalID: 4912749239230683132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_42
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 672
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36ed2f3e450aff300800000000000000
+      internalID: 288125187637042787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_43
+      rect:
+        serializedVersion: 2
+        x: 728
+        y: 672
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0df1d9a663f58cfe0800000000000000
+      internalID: -1168579415981088816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_44
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 672
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fababb62e2cf84640800000000000000
+      internalID: 5064575056126651311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_45
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 672
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5da3ab0b0ae7e5d20800000000000000
+      internalID: 3269189608142420693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_46
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 672
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06550f55ba79aab80800000000000000
+      internalID: -8382720994259741344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_47
+      rect:
+        serializedVersion: 2
+        x: 1144
+        y: 672
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c36b6955962c66c70800000000000000
+      internalID: 8964065865990846012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 560
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea37db6c7dee88ae0800000000000000
+      internalID: -1546723861482081362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_49
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 560
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fac6268128f609a90800000000000000
+      internalID: -7309219590676779857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_50
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 560
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aef95d62b1e4d1410800000000000000
+      internalID: 1449400533605785578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_51
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 560
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea9ef624301b60730800000000000000
+      internalID: 3965051149503949230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_52
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 560
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47809f76ccf83b280800000000000000
+      internalID: -9028714719867238284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_53
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 560
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04c46660163d0dab0800000000000000
+      internalID: -4985252373826483136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_54
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 560
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04d7bdf2a8b61fef0800000000000000
+      internalID: -76161477436015296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_55
+      rect:
+        serializedVersion: 2
+        x: 728
+        y: 560
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b4ebe1f81a479840800000000000000
+      internalID: 5230730963212559543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_56
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 560
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d0279ed0ef7ecf80800000000000000
+      internalID: -8084383677299613480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_57
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 560
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65a8b77d5bc6fbd40800000000000000
+      internalID: 5602315989732264534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_58
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 560
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0871a797d78f68b20800000000000000
+      internalID: 3136467408302774144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_59
+      rect:
+        serializedVersion: 2
+        x: 1144
+        y: 560
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a196660bfb9300cf0800000000000000
+      internalID: -288166880690673382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_60
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 448
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e2464e4f7a3755f0800000000000000
+      internalID: -768080892994895130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_61
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 448
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f70c84df302a7f9b0800000000000000
+      internalID: -5046386719427346305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_62
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 448
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2727358f2b6813e00800000000000000
+      internalID: 1022746693618332274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_63
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 448
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db6ae7bd7b8223050800000000000000
+      internalID: 5778726041996404413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_64
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 448
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad35ead8b4bca69b0800000000000000
+      internalID: -5086029303801556006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_65
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 448
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c352804971578c30800000000000000
+      internalID: 4361544345346790338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_66
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 448
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6773c78e6a2ba66a0800000000000000
+      internalID: -6455150685947414666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_67
+      rect:
+        serializedVersion: 2
+        x: 728
+        y: 448
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3a716466cb17d810800000000000000
+      internalID: 1789929915804645949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_68
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 448
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe97ab6c2d64718c0800000000000000
+      internalID: -4028673470568433169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_69
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 448
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2db0707e2e31041a0800000000000000
+      internalID: -6827435169834136622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_70
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 448
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27c0bca7d752db650800000000000000
+      internalID: 6250193078721383538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_71
+      rect:
+        serializedVersion: 2
+        x: 1144
+        y: 448
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a570f032f802e4c0800000000000000
+      internalID: -4259832461242894943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_72
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 336
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e1df189ae74e8f10800000000000000
+      internalID: 2273833934768820711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_73
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 336
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a5316cd2da1e6b40800000000000000
+      internalID: 5435311293225579937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_74
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 336
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f5e2c0413be04410800000000000000
+      internalID: 1459424876040480248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_75
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 336
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 611afa0d05b460a60800000000000000
+      internalID: 7639876628351262998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_76
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 336
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f80af78f3a42dba70800000000000000
+      internalID: 8844265529892905103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_77
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 336
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0aa730f67eeffb5d0800000000000000
+      internalID: -3044434553125766496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_78
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 336
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49beb70668fe0f410800000000000000
+      internalID: 1508969235592506260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_79
+      rect:
+        serializedVersion: 2
+        x: 728
+        y: 336
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca0b207b178dabf60800000000000000
+      internalID: 8050985266791493804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_80
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 336
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfaa5616ab6d087e0800000000000000
+      internalID: -1765174957942920452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_81
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 336
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 113ea4947930c03a0800000000000000
+      internalID: -6697974597502180591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_82
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 336
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14d72ac0676b70140800000000000000
+      internalID: 4685914555436662081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_83
+      rect:
+        serializedVersion: 2
+        x: 1144
+        y: 336
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ad87d1aaa6191e80800000000000000
+      internalID: -8207503923790508636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_84
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 224
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5447c80f01a7aaa00800000000000000
+      internalID: 768560899593892933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_85
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 224
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a53798cb25cd2e3a0800000000000000
+      internalID: -6637500652882136230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_86
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 224
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93f2f622e070350b0800000000000000
+      internalID: -5741237342678601927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_87
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 224
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e305e7f97145dbc00800000000000000
+      internalID: 917982359490285630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_88
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 224
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b190aca477581aaa0800000000000000
+      internalID: -6151488868609029861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_89
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 224
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91858c0b4e856a3e0800000000000000
+      internalID: -2042847641724233703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_90
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 224
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a43aa267d0477430800000000000000
+      internalID: 3780561706018288803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_91
+      rect:
+        serializedVersion: 2
+        x: 728
+        y: 224
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33b313ab6a3dd65a0800000000000000
+      internalID: -6526327571948160205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_92
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 224
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c09a118d02c9ce830800000000000000
+      internalID: 4101825025505601804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_93
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 224
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08a4a1778a5726290800000000000000
+      internalID: -7898621430041261440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_94
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 224
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20dbd69b75df78850800000000000000
+      internalID: 6379345950408555778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_95
+      rect:
+        serializedVersion: 2
+        x: 1144
+        y: 224
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8eb026c405ac2bb0800000000000000
+      internalID: -4959407649719271793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_96
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 112
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8912f75541ab0ab0800000000000000
+      internalID: -5040758038710838899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_97
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 112
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebfdb9052ad53be60800000000000000
+      internalID: 7976822316721758142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_98
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 112
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ea426dac0444ec70800000000000000
+      internalID: 8999392776632290025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_99
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 112
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d692f7aaeafa27650800000000000000
+      internalID: 6229234399326447981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_100
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 112
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46ced92b5bbed5db0800000000000000
+      internalID: -4801422462088778652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_101
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 112
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27ffccf04d322aa90800000000000000
+      internalID: -7304236251936391310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_102
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 112
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9fbb6ca0ea20aa90800000000000000
+      internalID: -7304791451141161057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_103
+      rect:
+        serializedVersion: 2
+        x: 728
+        y: 112
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6829fd9f8945eef20800000000000000
+      internalID: 3453790980243690118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_104
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 112
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d204aee1cae1f8890800000000000000
+      internalID: -7453705133673005011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_105
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 112
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0d5bcb1f04c56c30800000000000000
+      internalID: 4352100184093318410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_106
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 112
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1763972fe83a73ef0800000000000000
+      internalID: -128454230008056207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_107
+      rect:
+        serializedVersion: 2
+        x: 1144
+        y: 112
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e402d8105949a1f0800000000000000
+      internalID: -1033214031142189853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_108
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72f669e00f85b5280800000000000000
+      internalID: -9053544837838115033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_109
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 0
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b678cb024acb92680800000000000000
+      internalID: -8779278585472186517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_110
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 0
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5abe0e124a3141600800000000000000
+      internalID: 437996659425733541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_111
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 0
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eff39bfc6725e5fb0800000000000000
+      internalID: -4657194294409871362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_112
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 0
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bf3946c536b14d30800000000000000
+      internalID: 4414009451876007865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_113
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 0
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40dde3e8ab76c9c90800000000000000
+      internalID: -7161735256477868796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_114
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 0
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f390df5f966ec13d0800000000000000
+      internalID: -3234457089585903297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_115
+      rect:
+        serializedVersion: 2
+        x: 728
+        y: 0
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c7c8225bb9dc4a40800000000000000
+      internalID: 5353893455597193161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_116
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 0
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4820074143b0f4380800000000000000
+      internalID: -8984950413271760252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_117
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 0
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae784a7e2e5566990800000000000000
+      internalID: -7393127305244801046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_118
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 0
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29c9ce692ca764dc0800000000000000
+      internalID: -3655099071390245742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubbles-clear_119
+      rect:
+        serializedVersion: 2
+        x: 1144
+        y: 0
+        width: 104
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92da42571a61b35b0800000000000000
+      internalID: -5387687646507782871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     physicsShape: []
     bones: []
@@ -132,7 +2652,127 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      bubbles-clear_0: -2888831182884454692
+      bubbles-clear_1: -128624374050746701
+      bubbles-clear_10: -2230464330296139974
+      bubbles-clear_100: -4801422462088778652
+      bubbles-clear_101: -7304236251936391310
+      bubbles-clear_102: -7304791451141161057
+      bubbles-clear_103: 3453790980243690118
+      bubbles-clear_104: -7453705133673005011
+      bubbles-clear_105: 4352100184093318410
+      bubbles-clear_106: -128454230008056207
+      bubbles-clear_107: -1033214031142189853
+      bubbles-clear_108: -9053544837838115033
+      bubbles-clear_109: -8779278585472186517
+      bubbles-clear_11: 3963397160235400749
+      bubbles-clear_110: 437996659425733541
+      bubbles-clear_111: -4657194294409871362
+      bubbles-clear_112: 4414009451876007865
+      bubbles-clear_113: -7161735256477868796
+      bubbles-clear_114: -3234457089585903297
+      bubbles-clear_115: 5353893455597193161
+      bubbles-clear_116: -8984950413271760252
+      bubbles-clear_117: -7393127305244801046
+      bubbles-clear_118: -3655099071390245742
+      bubbles-clear_119: -5387687646507782871
+      bubbles-clear_12: -3007835841995282267
+      bubbles-clear_13: 7549974537199108865
+      bubbles-clear_14: -652191730769152554
+      bubbles-clear_15: -5868615240223776979
+      bubbles-clear_16: 6856550858128340662
+      bubbles-clear_17: -2786363624216664822
+      bubbles-clear_18: -2920505325921957095
+      bubbles-clear_19: -6509002001760123276
+      bubbles-clear_2: -8397387170755606346
+      bubbles-clear_20: 3741221017440792347
+      bubbles-clear_21: -2135240303335134848
+      bubbles-clear_22: 1786832507973582976
+      bubbles-clear_23: 7438328363532667438
+      bubbles-clear_24: 6355540754709278303
+      bubbles-clear_25: -9070718069268587970
+      bubbles-clear_26: -2195072292635310173
+      bubbles-clear_27: 8057621969227744368
+      bubbles-clear_28: 7046559311869756274
+      bubbles-clear_29: -4559848111534192920
+      bubbles-clear_3: -4115939233337052614
+      bubbles-clear_30: 8366351265012607814
+      bubbles-clear_31: -3893865906833256496
+      bubbles-clear_32: -486803309431062861
+      bubbles-clear_33: -188138326603259671
+      bubbles-clear_34: 3741026094410731126
+      bubbles-clear_35: 2120477003192720989
+      bubbles-clear_36: 8769332792278744241
+      bubbles-clear_37: -4181257629984048529
+      bubbles-clear_38: -4254811095243347491
+      bubbles-clear_39: 3468697577468220371
+      bubbles-clear_4: -657496165861322881
+      bubbles-clear_40: -276134427260637840
+      bubbles-clear_41: 4912749239230683132
+      bubbles-clear_42: 288125187637042787
+      bubbles-clear_43: -1168579415981088816
+      bubbles-clear_44: 5064575056126651311
+      bubbles-clear_45: 3269189608142420693
+      bubbles-clear_46: -8382720994259741344
+      bubbles-clear_47: 8964065865990846012
+      bubbles-clear_48: -1546723861482081362
+      bubbles-clear_49: -7309219590676779857
+      bubbles-clear_5: -8445631450546017565
+      bubbles-clear_50: 1449400533605785578
+      bubbles-clear_51: 3965051149503949230
+      bubbles-clear_52: -9028714719867238284
+      bubbles-clear_53: -4985252373826483136
+      bubbles-clear_54: -76161477436015296
+      bubbles-clear_55: 5230730963212559543
+      bubbles-clear_56: -8084383677299613480
+      bubbles-clear_57: 5602315989732264534
+      bubbles-clear_58: 3136467408302774144
+      bubbles-clear_59: -288166880690673382
+      bubbles-clear_6: -7657127911902160591
+      bubbles-clear_60: -768080892994895130
+      bubbles-clear_61: -5046386719427346305
+      bubbles-clear_62: 1022746693618332274
+      bubbles-clear_63: 5778726041996404413
+      bubbles-clear_64: -5086029303801556006
+      bubbles-clear_65: 4361544345346790338
+      bubbles-clear_66: -6455150685947414666
+      bubbles-clear_67: 1789929915804645949
+      bubbles-clear_68: -4028673470568433169
+      bubbles-clear_69: -6827435169834136622
+      bubbles-clear_7: 2789807993030262518
+      bubbles-clear_70: 6250193078721383538
+      bubbles-clear_71: -4259832461242894943
+      bubbles-clear_72: 2273833934768820711
+      bubbles-clear_73: 5435311293225579937
+      bubbles-clear_74: 1459424876040480248
+      bubbles-clear_75: 7639876628351262998
+      bubbles-clear_76: 8844265529892905103
+      bubbles-clear_77: -3044434553125766496
+      bubbles-clear_78: 1508969235592506260
+      bubbles-clear_79: 8050985266791493804
+      bubbles-clear_8: -1157190862687559786
+      bubbles-clear_80: -1765174957942920452
+      bubbles-clear_81: -6697974597502180591
+      bubbles-clear_82: 4685914555436662081
+      bubbles-clear_83: -8207503923790508636
+      bubbles-clear_84: 768560899593892933
+      bubbles-clear_85: -6637500652882136230
+      bubbles-clear_86: -5741237342678601927
+      bubbles-clear_87: 917982359490285630
+      bubbles-clear_88: -6151488868609029861
+      bubbles-clear_89: -2042847641724233703
+      bubbles-clear_9: 2682675632380711190
+      bubbles-clear_90: 3780561706018288803
+      bubbles-clear_91: -6526327571948160205
+      bubbles-clear_92: 4101825025505601804
+      bubbles-clear_93: -7898621430041261440
+      bubbles-clear_94: 6379345950408555778
+      bubbles-clear_95: -4959407649719271793
+      bubbles-clear_96: -5040758038710838899
+      bubbles-clear_97: 7976822316721758142
+      bubbles-clear_98: 8999392776632290025
+      bubbles-clear_99: 6229234399326447981
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

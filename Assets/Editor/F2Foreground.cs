@@ -6,29 +6,33 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.Tilemaps;
 
-// Lớp tiền cảnh (parallax trước tilemap) cho SecondFloorScene_v2.
-//  - Ảnh: Assets/BackGround/SecondFloor/Foreground/F2FG_*.png (bóng đen rừng, nền trong suốt).
-//  - Mỗi phòng: object "Foreground" làm con của object nền (ô Background của Room) → chỉ hiện khi đứng trong phòng đó.
-//  - Z âm (gần camera hơn tile) nên trôi nhanh hơn mặt đất. Vẽ trên cùng (sorting layer cao nhất, order 100).
-//  - Không đặt đè lên lỗ trần/sàn, vật đứng lẻ tránh xa cửa/hầm/vệt sáng.
+// Lớp tiền cảnh cho SecondFloorScene_v2, chia 2 loại để không bao giờ "lơ lửng":
+//  1) Đồ gắn vào địa hình (viền cỏ trên mặt sàn, dây leo dưới trần, bụi/nấm/cây đứng trên sàn): Z = 0, cùng mặt phẳng tile
+//     → không trôi so với tile, chỉ vẽ đè lên nhân vật. Vật đứng lẻ có ForegroundFade (mờ khi nhân vật đi sau).
+//  2) Khối parallax thật (Z âm): bóng cỏ dày ở mép DƯỚI và bóng lá/dây leo ở mép TRÊN phòng.
+//     Gốc của chúng nằm ngoài mép phòng, tính sao cho dù camera đi tới đâu (Confiner giữ camera trong phòng)
+//     cũng không bao giờ thấy gốc, và phần ngọn không bao giờ lấn lên mặt sàn thấp nhất / xuống mép trần cao nhất.
+//     → nhìn như cây cỏ rất gần ống kính, trôi nhanh hơn địa hình, không che chỗ đứng hay chỗ nhảy.
 // Chạy lại được: xóa "Foreground" cũ của từng phòng rồi đặt lại.
 public static class F2Foreground
 {
     const string ScenePath = "Assets/Scenes/SecondFloorScene_v2.unity";
     const string Dir = "Assets/BackGround/SecondFloor/Foreground/";
-    const float PPU = 80f;            // 5 px ảnh = 1 pixel gốc = 1/16 ô
+    const float PPU = 80f;
     const int Order = 100;
+    const float D = 18.7f, HalfH = 5f;          // khoảng cách camera, nửa chiều cao khung hình ở mặt phẳng tile
+    const float ParZ = -3.5f;                    // độ sâu khối parallax
+    const float Chunk = 8f;                      // bề rộng mỗi mảnh khối parallax
 
-    // strip: G = cỏ dưới đáy, V = dây leo trên trần; props: vật đứng lẻ theo thứ tự ưu tiên
     static readonly Dictionary<string, (RectInt[] rects, string strips, string[] props)> Spec = new Dictionary<string, (RectInt[], string, string[])>
     {
-        { "F2_R01", (new[] { new RectInt(0, -100, 144, 20) }, "GV", new[] { "DeadTree", "Bush", "Mushrooms", "BigLeaves" }) },
+        { "F2_R01", (new[] { new RectInt(0, -100, 144, 20) }, "GV", new[] { "DeadTree", "Bush", "Mushrooms" }) },
         { "F2_R04", (new[] { new RectInt(108, -80, 24, 40) }, "V", new[] { "Pillar" }) },
         { "F2_R05", (new[] { new RectInt(144, -110, 54, 40) }, "G", new[] { "DeadTree", "Fern" }) },
         { "F2_R06", (new[] { new RectInt(162, -70, 36, 20) }, "V", new[] { "Pillar" }) },
         { "F2_R07", (new[] { new RectInt(198, -100, 54, 20) }, "GV", new[] { "Log", "Mushrooms" }) },
         { "F2_R08", (new[] { new RectInt(216, -80, 24, 40) }, "V", new[] { "RootArch" }) },
-        { "F2_R09", (new[] { new RectInt(54, -120, 90, 20) }, "GV", new[] { "Thorns", "Bush", "BigLeaves" }) },
+        { "F2_R09", (new[] { new RectInt(54, -120, 90, 20) }, "GV", new[] { "Thorns", "Bush" }) },
         { "F2_R10", (new[] { new RectInt(252, -100, 36, 20) }, "V", new[] { "Pillar" }) },
         { "F2_R11", (new[] { new RectInt(288, -110, 54, 40) }, "G", new[] { "DeadTree" }) },
         { "F2_R13", (new[] { new RectInt(144, -130, 54, 20), new RectInt(198, -130, 54, 30) }, "GV", new[] { "Log", "Mushrooms", "Fern" }) },
@@ -37,18 +41,22 @@ public static class F2Foreground
         { "F2_R16", (new[] { new RectInt(342, -110, 24, 40) }, "V", new[] { "Thorns" }) },
     };
 
-    // tên → (tỉ lệ, z, pivot đáy? (false = đỉnh))
-    static readonly Dictionary<string, (float scale, float z)> Props = new Dictionary<string, (float, float)>
+    static readonly Dictionary<string, float> PropScale = new Dictionary<string, float>
     {
-        { "DeadTree", (0.55f, -5.5f) }, { "RootArch", (0.7f, -5f) }, { "Pillar", (0.6f, -5f) },
-        { "Bush", (0.7f, -4.5f) }, { "Fern", (0.7f, -4.5f) }, { "Mushrooms", (0.6f, -4.5f) },
-        { "Log", (0.7f, -4.5f) }, { "Thorns", (0.7f, -4.5f) }, { "BigLeaves", (0.45f, -7f) },
+        { "DeadTree", 0.4f }, { "RootArch", 0.5f }, { "Pillar", 0.45f },
+        { "Bush", 0.5f }, { "Fern", 0.5f }, { "Mushrooms", 0.45f }, { "Log", 0.5f }, { "Thorns", 0.5f },
     };
-    const float StripZ = -4f, GrassScale = 0.75f, VineScale = 0.6f;
+    const float FringeScale = 0.5f, VineScale = 0.4f;
+    const int MinRun = 6;
+    const bool UseAttached = false;   // viền cỏ sát mặt sàn: tắt
+    const bool UseVines = true;       // dây leo gắn dưới trần
+    const bool UseProps = true;       // vật đứng lẻ có ForegroundFade
 
     static Tilemap ground, swamp;
-    static readonly List<(float x0, float x1, float y)> holes = new List<(float, float, float)>();   // lỗ trần/sàn
-    static readonly List<(float x, float y)> doors = new List<(float, float)>();                      // cửa ngang
+    static readonly List<(float x0, float x1, float y)> holes = new List<(float, float, float)>();
+    static readonly List<(float x, float y)> doors = new List<(float, float)>();
+    static readonly List<Vector3> marks = new List<Vector3>();
+    static System.Type fadeType;
 
     [MenuItem("Tools/Culinaria/F2 Foreground Parallax")]
     static void Run()
@@ -57,6 +65,7 @@ public static class F2Foreground
         bool opened = false;
         if (!scene.isLoaded) { scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Additive); opened = true; }
         var sprites = PrepareSprites();
+        fadeType = System.AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetType("ForegroundFade")).FirstOrDefault(t => t != null);
         var roots = scene.GetRootGameObjects();
         ground = swamp = null;
         foreach (var tm in roots.SelectMany(r => r.GetComponentsInChildren<Tilemap>(true)))
@@ -94,14 +103,29 @@ public static class F2Foreground
             var ls = parent.lossyScale; fg.transform.localScale = new Vector3(1f / ls.x, 1f / ls.y, 1f);
 
             var (rects, strips, props) = kv.Value;
-            int n = 0;
+            int nAttach = 0, nPar = 0;
+            var flats = new List<(int x0, int x1, int y, RectInt r)>();
             foreach (var r in rects)
             {
-                if (strips.Contains('G')) n += Strip(fg.transform, sprites["GrassStrip"], r, true, topLayer);
-                if (strips.Contains('V')) n += Strip(fg.transform, sprites["VineStrip"], r, false, topLayer);
+                var fl = Runs(r, true);
+                flats.AddRange(fl.Select(f => (f.x0, f.x1, f.e, r)));
+                if (strips.Contains('G'))
+                {
+                    if (UseAttached) nAttach += Attached(fg.transform, sprites["GrassTop"], fl, true, topLayer);
+                    nPar += ParallaxMass(fg.transform, sprites["GrassStrip"], r, true, topLayer);
+                }
+                if (strips.Contains('V'))
+                {
+                    if (UseVines) nAttach += Attached(fg.transform, sprites["VineStrip"], Runs(r, false), false, topLayer);
+                    nPar += ParallaxMass(fg.transform, sprites["VineStrip"], r, false, topLayer);
+                }
             }
-            n += PlaceProps(fg.transform, sprites, rects, props, topLayer);
-            log.Add($"{kv.Key}:{n}{(bg == null ? "(không có nền, gắn vào phòng)" : "")}");
+            marks.Clear();
+            foreach (var t in roots.SelectMany(g => g.GetComponentsInChildren<Transform>(true)))
+                if (System.Text.RegularExpressions.Regex.IsMatch(t.name, "Door|Chest|Checkpoint|TowerItem|Sign|Merchant|NPC|Save", System.Text.RegularExpressions.RegexOptions.IgnoreCase))
+                    marks.Add(t.position);
+            if (UseProps) nAttach += PlaceProps(fg.transform, sprites, flats, props, topLayer);
+            log.Add($"{kv.Key}: gắn {nAttach}, parallax {nPar}");
         }
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveScene(scene);
@@ -112,7 +136,7 @@ public static class F2Foreground
     static Dictionary<string, Sprite> PrepareSprites()
     {
         var res = new Dictionary<string, Sprite>();
-        foreach (var name in Props.Keys.Concat(new[] { "GrassStrip", "VineStrip" }))
+        foreach (var name in PropScale.Keys.Concat(new[] { "GrassStrip", "GrassTop", "VineStrip" }))
         {
             string path = Dir + "F2FG_" + name + ".png";
             var imp = AssetImporter.GetAtPath(path) as TextureImporter;
@@ -129,6 +153,7 @@ public static class F2Foreground
             st.mipmapEnabled = false;
             st.alphaIsTransparency = true;
             st.spriteMeshType = SpriteMeshType.FullRect;
+            st.wrapMode = TextureWrapMode.Repeat;
             imp.SetTextureSettings(st);
             imp.textureCompression = TextureImporterCompression.Uncompressed;
             imp.maxTextureSize = 4096;
@@ -141,20 +166,39 @@ public static class F2Foreground
     static bool Solid(int x, int y) => ground.HasTile(new Vector3Int(x, y, 0));
     static bool Wet(int x, int y) => swamp != null && swamp.HasTile(new Vector3Int(x, y, 0));
 
-    // khoảng không khí lớn nhất của cột x trong r → sàn (lo) và trần (hi+1)
-    static bool AirRun(int x, RectInt r, out int lo, out int hi)
+    // sàn thấp nhất hoặc mặt dưới trần cao nhất của cột x (trong hình chữ nhật phòng)
+    static bool Edge(int x, RectInt r, bool floor, out int e)
     {
-        lo = 0; hi = -1; int start = int.MinValue;
-        for (int y = r.yMin; y <= r.yMax; y++)
+        bool Air(int y) => !Solid(x, y) && !Wet(x, y);
+        if (floor)
         {
-            bool air = y < r.yMax && !Solid(x, y) && !Wet(x, y);
-            if (air && start == int.MinValue) start = y;
-            if (!air && start != int.MinValue) { if (y - start > hi - lo + 1) { lo = start; hi = y - 1; } start = int.MinValue; }
+            for (int y = r.yMin + 1; y < r.yMax - 3; y++)
+                if (!Air(y - 1) && Air(y) && Air(y + 1) && Air(y + 2)) { e = y; return true; }
         }
-        return hi >= lo;
+        else
+        {
+            for (int y = r.yMax - 2; y > r.yMin + 3; y--)
+                if (!Air(y + 1) && Air(y) && Air(y - 1) && Air(y - 2)) { e = y + 1; return true; }
+        }
+        e = 0; return false;
     }
 
-    static float Median(List<int> v) { if (v.Count == 0) return float.NaN; v.Sort(); return v[v.Count / 2]; }
+    static List<(int x0, int x1, int e)> Runs(RectInt r, bool floor)
+    {
+        var col = new Dictionary<int, int>();
+        for (int x = r.xMin; x < r.xMax; x++)
+            if (Edge(x, r, floor, out var e) && !holes.Any(h => x >= h.x0 - 1.5f && x < h.x1 + 1.5f && Mathf.Abs(h.y - e) < 3f)) col[x] = e;
+        var runs = new List<(int x0, int x1, int e)>();
+        int? s = null; int se = 0, last = 0;
+        for (int x = r.xMin; x <= r.xMax; x++)
+        {
+            bool has = col.TryGetValue(x, out var e);
+            if (s != null && (!has || e != se)) { if (last - s.Value + 1 >= MinRun) runs.Add((s.Value, last, se)); s = null; }
+            if (has && s == null) { s = x; se = e; }
+            if (has) last = x;
+        }
+        return runs;
+    }
 
     static SpriteRenderer Put(Transform p, Sprite s, Vector3 pos, float scale, bool flip, int layer, int order, string name)
     {
@@ -168,70 +212,111 @@ public static class F2Foreground
         return sr;
     }
 
-    // dải cỏ/dây leo phủ hết bề ngang phòng, mỗi đoạn bám theo sàn/trần riêng; bỏ đoạn đè lên lỗ trần/sàn
-    static int Strip(Transform p, Sprite s, RectInt r, bool grass, int layer)
+    // (1) viền cỏ/dây leo gắn đúng mặt sàn/trần, Z = 0
+    static int Attached(Transform p, Sprite s, List<(int x0, int x1, int e)> runs, bool grass, int layer)
     {
         if (s == null) return 0;
-        float scale = grass ? GrassScale : VineScale;
-        float w = s.bounds.size.x * scale;
-        int n = Mathf.Max(1, Mathf.CeilToInt(r.width / (w * 0.92f)));
-        float step = r.width / (float)n;
+        float scale = grass ? FringeScale : VineScale;
+        float h = s.bounds.size.y * scale;
         int placed = 0;
-        for (int i = 0; i < n; i++)
+        foreach (var run in runs)
         {
-            float x0 = r.xMin + i * step, x1 = x0 + step, cx = (x0 + x1) / 2f;
-            var ys = new List<int>();
-            for (int x = Mathf.FloorToInt(x0); x < Mathf.CeilToInt(x1); x++)
-                if (AirRun(x, r, out var lo, out var hi)) ys.Add(grass ? lo : hi + 1);
-            float y = Median(ys);
-            if (float.IsNaN(y)) continue;
-            if (holes.Any(h => Mathf.Abs(h.y - y) < 2.5f && h.x1 > x0 - 2f && h.x0 < x1 + 2f)) continue;
-            // cỏ: ngọn cao nhất ở sàn + 1,2 ô (vì Z âm, khi camera ở trên thì hiện ra ngay dưới mặt sàn); dây leo: đỉnh ở trần
-            float h = s.bounds.size.y * scale;
-            // đoạn có vũng đầm lầy: hạ cỏ xuống để không che mặt nước (vũng là DeadZone, người chơi phải nhìn thấy)
-            int yi = Mathf.RoundToInt(y);
-            bool wet = grass && Enumerable.Range(Mathf.FloorToInt(x0), Mathf.Max(1, Mathf.CeilToInt(x1) - Mathf.FloorToInt(x0)))
-                .Any(xx => Enumerable.Range(yi - 4, 6).Any(yy => Wet(xx, yy)));
-            var pos = new Vector3(cx, grass ? y + (wet ? -1.2f : 1.2f) - h : y + 0.2f, StripZ);
-            Put(p, s, pos, scale, i % 2 == 1, layer, Order, (grass ? "Grass_" : "Vines_") + placed);
+            float len = run.x1 - run.x0 + 1 - 1f;
+            float cx = run.x0 + (run.x1 - run.x0 + 1) / 2f;
+            bool wet = grass && Enumerable.Range(run.x0, run.x1 - run.x0 + 1).Any(xx => Enumerable.Range(run.e - 3, 3).Any(yy => Wet(xx, yy)));
+            if (wet) continue;
+            float y = grass ? run.e + 0.15f - h : run.e;
+            var sr = Put(p, s, new Vector3(cx, y, 0f), scale, placed % 2 == 1, layer, Order, (grass ? "Fringe_" : "Vines_") + placed);
+            sr.drawMode = SpriteDrawMode.Tiled;
+            sr.tileMode = SpriteTileMode.Continuous;
+            sr.size = new Vector2(len / scale, s.bounds.size.y);
             placed++;
         }
         return placed;
     }
 
-    // vật đứng lẻ: chọn chỗ trống xa cửa/hầm/lỗ, trải đều theo bề ngang
-    static int PlaceProps(Transform p, Dictionary<string, Sprite> sprites, RectInt[] rects, string[] props, int layer)
+    // (2) khối parallax ở mép dưới / mép trên phòng, gốc luôn nằm ngoài khung hình
+    static int ParallaxMass(Transform p, Sprite s, RectInt r, bool bottom, int layer)
     {
-        var cands = new List<(float x, float floor, RectInt r)>();
-        foreach (var r in rects)
-            for (int x = r.xMin + 3; x < r.xMax - 3; x += 2)
+        if (s == null) return 0;
+        float depth = D + ParZ, k = D / depth;                 // vật ở Z âm trông to hơn k lần, trôi nhanh hơn k lần
+        float camLo = r.yMin + HalfH, camHi = r.yMax - HalfH;  // camera bị Confiner giữ trong phòng
+        if (camHi < camLo) camHi = camLo;
+        float sh = s.bounds.size.y;
+        int placed = 0;
+        int n = Mathf.Max(1, Mathf.CeilToInt((r.width + 8f) / Chunk));
+        float step = (r.width + 8f) / n;
+        for (int i = 0; i < n; i++)
+        {
+            float x0 = r.xMin - 4f + i * step, x1 = x0 + step;
+            // mặt sàn thấp nhất (hoặc trần cao nhất) trong đoạn; cột không có sàn = hố/lỗ → không đặt
+            int best = bottom ? int.MaxValue : int.MinValue; bool any = false, gap = false;
+            for (int x = Mathf.FloorToInt(Mathf.Max(x0, r.xMin)); x < Mathf.Min(x1, r.xMax); x++)
             {
-                if (!AirRun(x, r, out var lo, out var hi)) continue;
-                if (hi - lo < 5) continue;
-                if (doors.Any(d => Mathf.Abs(d.x - x) < 10f && d.y > r.yMin - 1 && d.y < r.yMax + 1)) continue;
-                if (holes.Any(h => x > h.x0 - 8f && x < h.x1 + 8f && h.y >= r.yMin - 1 && h.y <= r.yMax + 1)) continue;
-                cands.Add((x + 0.5f, lo, r));
+                if (Edge(x, r, bottom, out var e)) { any = true; best = bottom ? Mathf.Min(best, e) : Mathf.Max(best, e); }
+                else gap = true;
             }
+            if (!any || gap) continue;
+            float edge, anchor, h;
+            if (bottom)
+            {
+                // camera thấp nhất: ngọn (chiếu về mặt phẳng tile) phải thấp hơn mặt sàn 0,3 ô
+                edge = camLo + (best - 0.3f - camLo) / k;
+                anchor = camLo - HalfH / k - 0.8f;            // dưới mép dưới khung hình → không thấy gốc
+                h = edge - anchor;
+            }
+            else
+            {
+                // camera cao nhất: chân dây leo phải cao hơn mặt dưới trần 0,3 ô
+                edge = camHi + (best + 0.3f - camHi) / k;
+                anchor = camHi + HalfH / k + 0.8f;
+                h = anchor - edge;
+            }
+            if (h < 1.5f) continue;
+            float scale = Mathf.Clamp(h / sh, 0.3f, 1.2f);
+            float y = bottom ? edge - sh * scale : anchor;      // cỏ: pivot đáy; dây leo: pivot đỉnh
+            var sr = Put(p, s, new Vector3((x0 + x1) / 2f, y, ParZ), scale, i % 2 == 1, layer, Order + 2, (bottom ? "FarGrass_" : "FarVines_") + placed);
+            sr.drawMode = SpriteDrawMode.Tiled;
+            sr.tileMode = SpriteTileMode.Continuous;
+            sr.size = new Vector2((step + 0.6f) / scale, sh);   // các mảnh cạnh nhau cùng độ sâu nên nối liền trên màn hình
+            placed++;
+        }
+        return placed;
+    }
+
+    // vật đứng lẻ: Z = 0 trên đoạn sàn phẳng, xa cửa/hầm/lỗ, mờ khi nhân vật đi sau
+    static int PlaceProps(Transform p, Dictionary<string, Sprite> sprites, List<(int x0, int x1, int y, RectInt r)> flats, string[] props, int layer)
+    {
+        var cands = new List<(float x, float floor)>();
+        foreach (var f in flats)
+            foreach (int x in Enumerable.Range(f.x0 + 1, 4).Concat(Enumerable.Range(f.x1 - 4, 4)).Where(xx => xx >= f.x0 + 1 && xx <= f.x1 - 1).Distinct())
+            {
+                if (Enumerable.Range(f.y - 3, 3).Any(yy => Wet(x, yy))) continue;
+                if (doors.Any(d => Mathf.Abs(d.x - x) < 10f && d.y > f.r.yMin - 1 && d.y < f.r.yMax + 1)) continue;
+                if (marks.Any(m => Mathf.Abs(m.x - x) < 5f && m.y > f.y - 2f && m.y < f.y + 6f)) continue;   // cửa, rương, checkpoint...
+                bool leftEnd = x < (f.x0 + f.x1) / 2f;   // chỉ đứng ở góc đoạn sàn, sát chân vách/bậc cao
+                if (!(leftEnd ? Solid(f.x0 - 1, f.y) && Solid(f.x0 - 1, f.y + 1) : Solid(f.x1 + 1, f.y) && Solid(f.x1 + 1, f.y + 1))) continue;
+                if (holes.Any(h => x > h.x0 - 8f && x < h.x1 + 8f && h.y >= f.r.yMin - 1 && h.y <= f.r.yMax + 1)) continue;
+                cands.Add((x + 0.5f, f.y));
+            }
+        if (cands.Count == 0) return 0;
+        float xmin = flats.Min(f => f.r.xMin), xmax = flats.Max(f => f.r.xMax);
         int placed = 0;
         var used = new List<float>();
         foreach (var name in props)
         {
-            if (!sprites.TryGetValue(name, out var s) || s == null || cands.Count == 0) continue;
-            (float x, float floor, RectInt r) best = cands[0]; float bestD = -1f;
-            if (name == "BigLeaves") { best = cands.OrderBy(c => c.x).First(); bestD = 1f; }
-            else
-                foreach (var c in cands)
-                {
-                    float d = used.Count == 0 ? Mathf.Min(c.x - rects.Min(rr => rr.xMin), rects.Max(rr => rr.xMax) - c.x) * 0.5f
-                                              : used.Min(u => Mathf.Abs(u - c.x));
-                    if (d > bestD) { bestD = d; best = c; }
-                }
-            if (used.Count > 0 && bestD < 6f && name != "BigLeaves") continue;
-            var (scale, z) = Props[name];
-            float yb = best.floor + (name == "BigLeaves" ? -1.5f : 0.4f);
-            float x = name == "BigLeaves" ? rects.Min(rr => rr.xMin) + 2f : best.x;
-            Put(p, s, new Vector3(x, yb, z), scale, (placed % 2) == 1, layer, Order + 1, name + "_" + placed);
-            used.Add(x);
+            if (!sprites.TryGetValue(name, out var s) || s == null) continue;
+            var best = cands[0]; float bestD = -1f;
+            foreach (var c in cands)
+            {
+                float d = used.Count == 0 ? Mathf.Min(c.x - xmin, xmax - c.x) : used.Min(u => Mathf.Abs(u - c.x));
+                if (d > bestD) { bestD = d; best = c; }
+            }
+            if (used.Count > 0 && bestD < 8f) continue;
+            float scale = PropScale[name];
+            var sr = Put(p, s, new Vector3(best.x, best.floor - 0.25f, 0f), scale, (placed % 2) == 1, layer, Order + 1, name + "_" + placed);
+            if (fadeType != null) sr.gameObject.AddComponent(fadeType);
+            used.Add(best.x);
             placed++;
         }
         return placed;
