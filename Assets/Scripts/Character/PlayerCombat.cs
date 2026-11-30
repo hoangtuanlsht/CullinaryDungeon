@@ -29,12 +29,10 @@ public class PlayerCombat
     public bool IsDefending { get; private set; }
 
     //SwordWave
-    private Cooldown swordWaveCd;
+    private readonly Dictionary<string, Cooldown> skillCds = new Dictionary<string, Cooldown>();
     private Coroutine castingRoutine;
+    private int castingSlot = -1;
 
-    public float SwordWaveRemaining => swordWaveCd.Remaining;
-    public float SwordWaveProgress => swordWaveCd.Progress;
-    public float SwordWaveCost => owner.skillData == null ? 0f : owner.skillData.ManaSpend;
     public bool IsCasting { get; private set; }
     public bool IsBusy => IsAttacking || IsCasting;
 
@@ -87,20 +85,44 @@ public class PlayerCombat
         Stop(ref attackRoutine);
         attackRoutine = owner.StartCoroutine(AttackRoutine());
     }
-    public bool TrySkill()
+    public bool TryCastSkill(int slot)
     {
-        if(owner.skillData == null) return false;
-        if (!owner.Abilities.Has(Ability.SwordWave)) return false;
-        if(IsAttacking || IsDefending) return false;
-        if (!swordWaveCd.IsReady) return false;
-        if (!owner.PlayerMana.TrySpend(owner.skillData.ManaSpend)) return false;
-        swordWaveCd.Start(owner.skillData.CoolDown);
+        SkillData skill = owner.Skills.GetEquipped(slot);
+        if(skill == null) return false;
+        if(IsBusy || IsDefending) return false;
+        if (skillCds.TryGetValue(skill.SkillID, out Cooldown cd) &&  !cd.IsReady) return false;
+        if (!owner.PlayerMana.TrySpend(skill.ManaSpend)) return false;
+
+        castingSlot = slot;
+        cd.Start(skill.CoolDown);
+        skillCds[skill.SkillID] = cd;
         IsCasting = true;
         Stop(ref castingRoutine);
         castingRoutine = owner.StartCoroutine(CastingRoutine());
-        owner.ChangedAnim(owner.skillData.AnimTrigger);
+        owner.ChangedAnim(skill.AnimTrigger);
         return true;
     }
+    public float GetRemaining(int slot)
+    {
+        SkillData skill = owner.Skills.GetEquipped(slot);
+        if (skill == null) return 0;
+        if (!skillCds.TryGetValue(skill.SkillID, out Cooldown cd))return 0;
+        return cd.Remaining;
+    }
+    public float GetProgress(int slot)
+    {
+        SkillData skill = owner.Skills.GetEquipped(slot);
+        if (skill == null) return 1f;
+        if (!skillCds.TryGetValue(skill.SkillID, out Cooldown cd)) return 1f;
+        return cd.Progress;
+    }
+    public float CostOf(int slot)
+    {
+        SkillData skill = owner.Skills.GetEquipped(slot);
+        if (skill == null) return 0;
+        return skill.ManaSpend;
+    }
+
     private IEnumerator AttackRoutine()
     {
         yield return new WaitForSeconds(AttackDuration);
@@ -110,9 +132,11 @@ public class PlayerCombat
     }
     private IEnumerator CastingRoutine()
     {
-        yield return new WaitForSeconds(owner.skillData.CastDuration);
+        SkillData skill = owner.Skills.GetEquipped(castingSlot);
+        yield return new WaitForSeconds(skill.CastDuration);
         IsCasting = false;
         castingRoutine = null;
+        castingSlot = -1;
     }
     /// Gọi từ Animation Event (qua Player). Chỉ có tác dụng khi đang trong một đòn đánh.
     public void SetHitbox(bool on)
@@ -121,10 +145,13 @@ public class PlayerCombat
     }
     public void ReleaseSkill()
     {
-        if (!IsCasting) return;   // ← quan trọng, xem bên dưới
+        if (!IsCasting) return;
+        if (castingSlot < 0) return;
+        SkillData skill = owner.Skills.GetEquipped(castingSlot);
         SoundManager.Play("Attack");
-        if (owner.skillData.ProjectilePrefab == null) { Debug.LogError("Chưa gán prefab"); return; }
-        PoolManager.Spawn(owner.skillData.ProjectilePrefab, owner.skillOrigin.transform.position, Quaternion.Euler(0, 0, owner.transform.localScale.x > 0 ? 0 : 180));
+        if( skill == null ) return;
+        if (skill.ProjectilePrefab == null) { Debug.LogError("Chưa gán prefab"); return; }
+        PoolManager.Spawn(skill.ProjectilePrefab, owner.skillOrigin.transform.position, Quaternion.Euler(0, 0, owner.transform.localScale.x > 0 ? 0 : 180));
     }
     public bool TryRegisterHit()
     {
@@ -165,7 +192,8 @@ public class PlayerCombat
         IsDefending = false;
         IsCasting = false;
         hasHitThisSwing = false;
-        swordWaveCd.Reset();
+        castingSlot = -1;
+        skillCds.Clear();
         if (attackArea != null) attackArea.SetActive(false);
         ClearAttackBuffer();
     }

@@ -4,8 +4,6 @@ using System.Collections.Generic;
 using Cinemachine;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.UIElements;
-using static UnityEngine.RuleTile.TilingRuleOutput;
 
 [RequireComponent(typeof(PlayerInputReader))]
 public class Player : Character
@@ -98,11 +96,16 @@ public class Player : Character
 
     [Header("Mana(Module 12)")]
     [SerializeField] private PlayerMana playerMana = new PlayerMana();
-    public PlayerMana PlayerMana => playerMana;
     [SerializeField] public UnityEngine.Transform skillOrigin;
-    public PlayerCombat Combat => combat;
 
-    public SkillData skillData;
+    [SerializeField] private SkillDatabase skillDatabase;
+    [SerializeField] private SkillData[] startingSkills;
+    private PlayerSkills skills;
+
+    public PlayerCombat Combat => combat;
+    public PlayerMana PlayerMana => playerMana;
+    public PlayerSkills Skills => skills;
+    
     public void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -114,12 +117,27 @@ public class Player : Character
             interactUI.SetActive(false);
         }
         if (recycleableInventoryManager == null) Debug.LogError("Chưa gán InventoryManager!", this);
-        if(skillData == null) Debug.LogError("Chưa gán SkillData!", this);
-        // dòng tạo movement: thêm tham số cuối
+        //Kiểm tra điều kiện skillData và skillDatabase
+        if(skillDatabase == null) Debug.LogError("Chưa gán SkillDatabase!", this);
+
+        // Gán các plainclass
         movement = new PlayerMovement(this, rb, groundLayer, fullFriction, noFriction, maxSlopeAngle, slopeCheckDistance, bodyCollider, input);
         combat = new PlayerCombat(this, attackArea, attackCooldown, defendCooldown);
         interaction = new PlayerInteraction(interactUI, recycleableInventoryManager);
+        skills = new PlayerSkills(this, skillDatabase);
+        
+        if (startingSkills != null)
+        {
+            bool equippedFirst = false;
+            foreach (SkillData s in startingSkills)
+            {
+                if (s == null) continue;
+                skills.UnlockNewSkill(s.SkillID);
+                if(!equippedFirst) equippedFirst = skills.EquipSkill(0, s.SkillID);
 
+            }
+        }
+        // Gán sự kiện
         abilities.OnUnlocked += a => Debug.Log($"Mở khóa kỹ năng: {a}");
         attackOnHit.OnAttackHit += (target) => HandleAttackHit(target);
         playerMana.OnManaLevelChanged += (current, max) => Debug.Log($"Mana thay đổi: {current}/{max}");
@@ -143,9 +161,13 @@ public class Player : Character
         {
             combat.TryDefend();
         }
-        if (input.SkillPressed && isGrounded && !combat.IsAttacking && !isHurt && !isDead && !combat.IsDefending && !PauseController.IsGamePause)
+        if (input.Skill1Pressed && isGrounded && !combat.IsAttacking && !isHurt && !isDead && !combat.IsDefending && !PauseController.IsGamePause)
         {
-            combat.TrySkill();
+            combat.TryCastSkill(0);
+        }
+        if (input.Skill2Pressed && isGrounded && !combat.IsAttacking && !isHurt && !isDead && !combat.IsDefending && !PauseController.IsGamePause)
+        {
+            combat.TryCastSkill(1);
         }
         if (input.CraftPressed && isGrounded && !combat.IsAttacking && !combat.IsDefending && !isDead)
         {

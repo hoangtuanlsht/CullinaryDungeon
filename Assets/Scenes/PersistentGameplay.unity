@@ -5052,7 +5052,9 @@ MonoBehaviour:
     manaMaxLevel: 100
     manaRegenRate: 0
   skillOrigin: {fileID: 995280000}
-  skillData: {fileID: 11400000, guid: 3c998f18cc22a1a48a990fa05021bd22, type: 2}
+  skillDatabase: {fileID: 11400000, guid: 290b6765dbe9b4845b9f0b4af7ed4b70, type: 2}
+  startingSkills:
+  - {fileID: 11400000, guid: 3c998f18cc22a1a48a990fa05021bd22, type: 2}
 --- !u!70 &802275188
 CapsuleCollider2D:
   m_ObjectHideFlags: 0

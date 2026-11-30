@@ -21,10 +21,7 @@ public class SkillCoolDownBar : MonoBehaviour
     }
     private void Start()
     {
-        if (player.skillData == null)
-        {
-            Debug.LogError("Player skillData is not assigned in the inspector.");
-        }
+
         Refresh();
         SaveManager.Instance.OnGameStateRestored += Refresh;
     }
@@ -32,9 +29,9 @@ public class SkillCoolDownBar : MonoBehaviour
     {
         if (isSkillUnlock)
         {
-            SkillCoolDownChanged(player.Combat.SwordWaveRemaining,player.Combat.SwordWaveProgress);
+            SkillCoolDownChanged(player.Combat.GetRemaining(0),player.Combat.GetProgress(0));
         }
-        bool ready = player.Combat.SwordWaveProgress >= 1f;
+        bool ready = player.Combat.GetProgress(0) >= 1f;
         if (ready && !wasReady)
         {
             StartFlash();
@@ -76,12 +73,12 @@ public class SkillCoolDownBar : MonoBehaviour
     }
     private void Refresh()
     {
-       
-        if (player.Abilities.Has(Ability.SwordWave))
+        
+        if (player.Skills.GetEquipped(0) != null)  
         {
             skillCanvas.gameObject.SetActive(true);
             isSkillUnlock = true;
-            if(player.PlayerMana.ManaLevel < player.Combat.SwordWaveCost)
+            if(player.PlayerMana.ManaLevel < player.Combat.CostOf(0))
             {
                 skillCanvas.color = Color.red;
                 Color color = skillCanvas.color;
