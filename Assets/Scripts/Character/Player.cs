@@ -105,6 +105,13 @@ public class Player : Character
     public PlayerCombat Combat => combat;
     public PlayerMana PlayerMana => playerMana;
     public PlayerSkills Skills => skills;
+    [ContextMenu("Unlock all slot")]    
+    private void AddSlot()
+    {
+        skills.AddSlot();
+        skills.UnlockNewSkill("skill_fire_ball");
+        skills.EquipSkill(1, "skill_fire_ball");
+    }
     
     public void Awake()
     {

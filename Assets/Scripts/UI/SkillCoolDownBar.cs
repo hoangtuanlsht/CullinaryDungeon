@@ -9,10 +9,16 @@ public class SkillCoolDownBar : MonoBehaviour
     [SerializeField] private Image skillCanvas;
     [SerializeField] private Image imageFill;
     [SerializeField] private TextMeshProUGUI textRemaining;
+    [SerializeField] private Image skillImage;
+    [SerializeField] private CanvasGroup canvasGroup;
+
+    private Coroutine flashRoutine;
+    
+    [SerializeField] private int slot;
+
 
     [SerializeField]private Player player;
     private bool wasReady = true;   // true: vào game không bị tính là "vừa hồi xong"
-    private bool isSkillUnlock = false;
     private Color originalColor;
     private int lastTenths = -1;
     private void Awake()
@@ -20,18 +26,22 @@ public class SkillCoolDownBar : MonoBehaviour
         originalColor = skillCanvas.color;
     }
     private void Start()
-    {
-
+    { 
         Refresh();
+        RefreshSlot();
         SaveManager.Instance.OnGameStateRestored += Refresh;
+        SaveManager.Instance.OnGameStateRestored += RefreshSlot;
+
+        player.Skills.OnEquippedChanged += HandleEquippedChange;
+        player.Skills.OnSlotsChanged += HandleSlotsChange;
     }
     private void Update()
     {
-        if (isSkillUnlock)
-        {
-            SkillCoolDownChanged(player.Combat.GetRemaining(0),player.Combat.GetProgress(0));
-        }
-        bool ready = player.Combat.GetProgress(0) >= 1f;
+        if(canvasGroup.alpha <= 0) return;
+
+        SkillCoolDownChanged(player.Combat.GetRemaining(slot),player.Combat.GetProgress(slot));
+        
+        bool ready = player.Combat.GetProgress(slot) >= 1f;
         if (ready && !wasReady)
         {
             StartFlash();
@@ -40,17 +50,22 @@ public class SkillCoolDownBar : MonoBehaviour
     }
     private void OnEnable()
     {
-        player.Abilities.OnUnlocked += HandleSkillUnlocked;           
         player.PlayerMana.OnManaLevelChanged += HandleManaLevelChanged;
+
     }
     private void OnDisable()
     {
-        player.Abilities.OnUnlocked -= HandleSkillUnlocked;
         player.PlayerMana.OnManaLevelChanged -= HandleManaLevelChanged;
+        
     }
-    private void HandleSkillUnlocked(Ability skill)
+    private void HandleEquippedChange(int slotChanged)
     {
-        Refresh();
+        if (slotChanged != slot) return;
+        RefreshSlot();
+    }
+    private void HandleSlotsChange(int slots)
+    {
+        RefreshSlot();
     }
     private void HandleManaLevelChanged(float current,float max)
     {
@@ -72,37 +87,46 @@ public class SkillCoolDownBar : MonoBehaviour
         }
     }
     private void Refresh()
-    {
+    {    
         
-        if (player.Skills.GetEquipped(0) != null)  
+        if (player.PlayerMana.ManaLevel < player.Combat.CostOf(slot))
         {
-            skillCanvas.gameObject.SetActive(true);
-            isSkillUnlock = true;
-            if(player.PlayerMana.ManaLevel < player.Combat.CostOf(0))
-            {
-                skillCanvas.color = Color.red;
-                Color color = skillCanvas.color;
-                color.a = 0.5f;
-                skillCanvas.color = color;
-            }
-            else
-            {
-                skillCanvas.color = originalColor;
-                Color color = skillCanvas.color;
-                color.a = 0f;
-                skillCanvas.color = color;
-            }
+            skillCanvas.color = Color.red;
+            Color color = skillCanvas.color;
+            color.a = 0.5f;
+            skillCanvas.color = color;
         }
         else
         {
-            skillCanvas.gameObject.SetActive(false);
-            isSkillUnlock = false;
+            skillCanvas.color = originalColor;
+            Color color = skillCanvas.color;
+            color.a = 0f;
+            skillCanvas.color = color;
         }
+        
+
+    }
+    private void RefreshSlot()
+    {
+        SkillData skill = player.Skills.GetEquipped(slot);
+        if (slot >= player.Skills.UnlockedSlots || skill == null)
+        {
+            Debug.Log("SkillCoolDownBar: Slot " + slot + " is not unlocked or has no skill equipped.");
+            canvasGroup.alpha = 0;
+            return;
+        }
+
+        canvasGroup .alpha = 1;
+        if (skill.SkillIcon != null) skillImage.sprite = skill.SkillIcon;
+        wasReady = player.Combat.GetProgress(slot) >= 1f;
+        lastTenths = -1;
     }
     private void StartFlash()
     {
-        StopAllCoroutines();
-        StartCoroutine(FlashRoutine());
+        if (flashRoutine != null){
+            StopCoroutine(flashRoutine);
+        }
+        flashRoutine = StartCoroutine(FlashRoutine());
     }
     private IEnumerator FlashRoutine()
     {
@@ -121,6 +145,12 @@ public class SkillCoolDownBar : MonoBehaviour
     }
     private void OnDestroy()
     {
-        if(SaveManager.Instance != null) SaveManager.Instance.OnGameStateRestored -= Refresh;
+        if (SaveManager.Instance != null)
+        {
+            SaveManager.Instance.OnGameStateRestored -= Refresh;
+            SaveManager.Instance.OnGameStateRestored -= RefreshSlot;
+        }
+        player.Skills.OnEquippedChanged -= HandleEquippedChange;
+        player.Skills.OnSlotsChanged -= HandleSlotsChange;
     }
 }

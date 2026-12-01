@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 [CreateAssetMenu (fileName = "Skill_", menuName = "Culinaria/Skill Data")]
 public class SkillData : ScriptableObject
