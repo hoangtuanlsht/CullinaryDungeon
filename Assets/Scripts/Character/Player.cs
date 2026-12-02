@@ -112,7 +112,13 @@ public class Player : Character
         skills.UnlockNewSkill("skill_fire_ball");
         skills.EquipSkill(1, "skill_fire_ball");
     }
-    
+    [ContextMenu("Unlock swordwave skill")]
+    private void UnlockSwordWave()
+    {
+        skills.UnlockNewSkill("skill_sword_wave");
+        skills.EquipSkill(0, "skill_sword_wave");
+    }
+
     public void Awake()
     {
         rb = GetComponent<Rigidbody2D>();

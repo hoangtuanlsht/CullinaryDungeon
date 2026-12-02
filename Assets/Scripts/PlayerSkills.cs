@@ -105,7 +105,7 @@ public class PlayerSkills
     }
     public bool AddSlot()
     {
-        if(unlockedSlots >= equipped.Length)
+        if (unlockedSlots >= equipped.Length)
         {
             Debug.LogWarning("All slots are already unlocked.");
             return false;
@@ -128,7 +128,7 @@ public class PlayerSkills
     }
     public SkillData GetEquipped(int slotIndex)
     {
-        if (slotIndex < 0 || slotIndex > equipped.Length)
+        if (slotIndex < 0 || slotIndex >= equipped.Length)
         {
             Debug.LogError("Invalid slot index.");
             return null;
@@ -139,5 +139,53 @@ public class PlayerSkills
             return null;
         }
         return GetSkillData(id);
+    }
+
+    public void CaptureTo(PlayerSave playerSave)
+    {
+        playerSave.owned = new List<string>(owned);
+        playerSave.equipped = (string[])equipped.Clone();
+        playerSave.unlockedSlots = unlockedSlots;
+    }
+    public void RestoreFrom(PlayerSave playerSave)
+    {
+        Clear();
+        if(playerSave.owned != null)
+        {
+            foreach (var skillId in playerSave.owned)
+            {
+                if (!skillDatabase.TryGet(skillId, out SkillData _))
+                {
+                    Debug.LogWarning($"Skill ID {skillId} not found in database. Skipping.");
+                    continue;
+                }
+                if(!owned.Contains(skillId))
+                {
+                    owned.Add(skillId);
+                }
+                
+            }
+        }
+        
+        unlockedSlots = Mathf.Clamp(playerSave.unlockedSlots, 1, MaxSlots);
+        if (playerSave.equipped != null)
+        {
+            int count = Mathf.Min(MaxSlots, playerSave.equipped.Length);
+            for (int i = 0; i < count && i < unlockedSlots; i++)
+            {
+                string id = playerSave.equipped[i];
+                if(string.IsNullOrEmpty(id)) continue;
+                if (!owned.Contains(id)) continue;
+                if(Array.IndexOf(equipped,id) >=0) continue;
+                equipped[i] = id;
+            }
+        }
+        
+    }
+    public void Clear()
+    {
+        owned.Clear();
+        Array.Clear(equipped, 0, equipped.Length);
+        unlockedSlots = 1;
     }
 }

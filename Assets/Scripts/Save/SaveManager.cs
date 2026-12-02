@@ -80,11 +80,13 @@ public class SaveManager : Singleton<SaveManager>
 
         WorldProgress.CaptureTo(d.world);
         inventory.CaptureTo(d.inventory);
+        player.Skills.CaptureTo(d.player);
         return d;
     }
     /// Không đặt vị trí Player, không load scene: việc đó của GameBootstrap.
     public void Restore(SaveData d)
     {
+        
         PlayerWallet.Restore(d.player.coin);
         player.Abilities.Restore((Ability)d.player.abilities);
         player.PlayerHunger.Restore(d.player.hunger);
@@ -93,10 +95,12 @@ public class SaveManager : Singleton<SaveManager>
         
         WorldProgress.RestoreFrom(d.world);
         inventory.RestoreFrom(d.inventory, itemDatabase);
+        player.Skills.RestoreFrom(d.player);
         OnGameStateRestored?.Invoke();
     }
     public void ResetForNewGame()
     {
+        player.Skills.Clear();
         int legacy = SaveSystem.HasSave() ? 0 : PlayerWallet.TakeLegacyCoin();
         PlayerWallet.Restore(legacy);
         WorldProgress.ResetAll();

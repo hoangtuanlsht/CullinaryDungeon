@@ -35,6 +35,9 @@ public class PlayerSave
     public float hunger;
     public string sceneName;
     public string checkpointId;
+    public List<string> owned = new List<string>();
+    public string[] equipped = new string[2];
+    public int unlockedSlots;
 }
 //WorldSave
 [Serializable]
