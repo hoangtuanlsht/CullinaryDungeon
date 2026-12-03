@@ -4,7 +4,7 @@ using UnityEngine;
 /// Tách riêng khỏi Flame: Flame là đạn của quái (chỉ đánh tag Player), đạn này chỉ đánh tag Enemy.
 /// Gộp hai phe vào một lớp thì một chỗ sửa nhầm là quái tự bắn trúng nhau hoặc Player tự trúng đạn mình.
 [RequireComponent(typeof(Rigidbody2D), typeof(Collider2D))]
-public class SwordWave : MonoBehaviour, IPoolable
+public class SwordWave : Projectile
 {
     [SerializeField] private Rigidbody2D rb;
     [SerializeField] private float speed = 14f;                 // ô/giây
@@ -23,7 +23,7 @@ public class SwordWave : MonoBehaviour, IPoolable
     private void Reset() => rb = GetComponent<Rigidbody2D>();
     private void Awake() { if (rb == null) rb = GetComponent<Rigidbody2D>(); }   // phòng khi quên kéo ô Rb trong Inspector
 
-    public void OnSpawned()
+    public override void OnSpawned()
     {
         alive = true;
         // Object lấy từ pool vẫn mang vị trí của lần bắn trước trong Rigidbody2D.
@@ -35,7 +35,8 @@ public class SwordWave : MonoBehaviour, IPoolable
         life.Start(lifetime);
     }
 
-    public void OnDespawned()
+    public override 
+        void OnDespawned()
     {
         alive = false;
         rb.velocity = Vector2.zero;

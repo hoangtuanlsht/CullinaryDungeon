@@ -18,5 +18,9 @@ MonoBehaviour:
   manaSpend: 20
   coolDown: 2
   castDuration: 0.35
+  description: "Nghe n\xF3i \u0111\xE2y l\xE0 k\u0129 n\u0103ng m\xE0 b\u1EA1n \u0111\u1EA1t
+    \u0111\u01B0\u1EE3c khi \u0111\u1EA1t \u0111\u1EBFn tr\xECnh \u0111\u1ED9 ki\u1EBFm
+    s\u0129 b\u1EADc th\u1EA7y khi vung ki\u1EBFm m\u1ED9t nh\xE1t ki\u1EBFm kh\xED
+    s\u1EBD bay ra v\u1EDBi t\u1ED1c \u0111\u1ED9 kh\xF4ng t\u01B0\u1EDFng"
   animTrigger: Attack2
   projectilePrefab: {fileID: 1143551193388244932, guid: e3d70c1d38c76f24292b2e78d927d7f1, type: 3}

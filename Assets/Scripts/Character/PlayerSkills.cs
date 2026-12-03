@@ -140,6 +140,17 @@ public class PlayerSkills
         }
         return GetSkillData(id);
     }
+    public int GetSkillSlot(string skillId)
+    {
+        for (int i = 0; i < equipped.Length; i++)
+        {
+            if (equipped[i] == skillId)
+            {
+                return i;
+            }
+        }
+        return -1; // Skill not found in any slot
+    }
 
     public void CaptureTo(PlayerSave playerSave)
     {

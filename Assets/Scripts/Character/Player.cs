@@ -100,6 +100,7 @@ public class Player : Character
 
     [SerializeField] private SkillDatabase skillDatabase;
     [SerializeField] private SkillData[] startingSkills;
+    [SerializeField] public GameObject menuSkill;
     private PlayerSkills skills;
 
     public PlayerCombat Combat => combat;
@@ -138,7 +139,7 @@ public class Player : Character
         combat = new PlayerCombat(this, attackArea, attackCooldown, defendCooldown);
         interaction = new PlayerInteraction(interactUI, recycleableInventoryManager);
         skills = new PlayerSkills(this, skillDatabase);
-        
+
         if (startingSkills != null)
         {
             bool equippedFirst = false;
@@ -185,6 +186,18 @@ public class Player : Character
         if (input.CraftPressed && isGrounded && !combat.IsAttacking && !combat.IsDefending && !isDead)
         {
             cooking.SetActive(!cooking.activeSelf);
+        }
+        if (input.MenuSkillPressed && menuSkill != null)
+        {
+            if (menuSkill.activeSelf)
+            {
+                menuSkill.SetActive(false);          // đang mở -> đóng
+            }
+            else if (!PauseController.IsGamePause && !isHurt && isGrounded
+                     && !combat.IsAttacking && !combat.IsDefending && !IsDead)
+            {
+                menuSkill.SetActive(true);           // đang đóng -> mở
+            }
         }
         if (input.InteractPressed)
         {

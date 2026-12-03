@@ -30,6 +30,7 @@ public class PlayerInputReader : MonoBehaviour
     public bool InteractPressed => controls.Gameplay.Interact.WasPressedThisFrame();
     public bool CraftPressed => controls.Gameplay.Craft.WasPressedThisFrame();
     public bool InventoryPressed => controls.Gameplay.Inventory.WasPressedThisFrame();
+    public bool MenuSkillPressed => controls.Gameplay.MenuSkill.WasPressedThisFrame();
 
     public void SetGameplayEnabled(bool enabled)
     {
