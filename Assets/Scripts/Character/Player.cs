@@ -49,6 +49,7 @@ public class Player : Character
     public string RespawnSceneName { get; private set; }
     public string RespawnCheckPointId { get; private set; }
     public event Action OnSavePointChanged;
+    public event Action OnRespawned;   // bắn sau khi đã load lại map và đặt Player ở điểm hồi sinh
 
 
     [Header("Slope")]
@@ -106,6 +107,10 @@ public class Player : Character
     public PlayerCombat Combat => combat;
     public PlayerMana PlayerMana => playerMana;
     public PlayerSkills Skills => skills;
+    [Header("Swim")]
+    [SerializeField] public LayerMask waterLayer;
+
+
     [ContextMenu("Unlock all slot")]    
     private void AddSlot()
     {
@@ -404,6 +409,10 @@ public class Player : Character
         }
         interaction.HandleTriggerEnter(collision);
     }
+    private void OnTriggerStay2D(Collider2D collision)
+    {
+        interaction.HandleTriggerEnter(collision);
+    }
     private void OnTriggerExit2D(Collider2D collision)
     {
         interaction.HandleTriggerExit(collision);
@@ -471,6 +480,7 @@ public class Player : Character
         transform.position = currentRespawnPosition;
 
         RestoreVirtualCameraForSavePoint();
+        OnRespawned?.Invoke();   // RespawnFX phát cột sáng chỗ Player xuất hiện
 
         Debug.Log("Da tai lai map va hoi sinh thanh cong tai Save Point!" + currentSceneName);
     }

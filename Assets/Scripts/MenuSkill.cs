@@ -90,9 +90,7 @@ public class MenuSkill : MonoBehaviour
         {
             SkillData skill = player.Skills.GetSkillData(s);
             if (skill != null)
-            {
-                
-                
+            {                               
                 MenuSkillSlot slot = Instantiate(slotPrefab, slotContainer);
                 slot.ConfigureCell(this, skill);
             }

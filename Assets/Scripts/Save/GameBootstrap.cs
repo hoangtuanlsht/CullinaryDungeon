@@ -21,7 +21,7 @@ public class GameBootstrap : MonoBehaviour
         SaveManager saves = SaveManager.Instance;
         saves.IsLoading = true;
         player.BeginTransition(); // không rơi, không nhận input trong lúc nạp
-        StartCoroutine(fader.FadeTo(1f, 0f));// đen ngay lập tức
+        StartCoroutine(fader.FadeTo(2f, 0f));// đen ngay lập tức
 
         yield return null;// chờ mọi Start() trong PersistentGameplay (InventoryManager…)
 

@@ -244,11 +244,16 @@ public static class F3RoomFrames
         }
 
         // 4) Lấp tile ở những chỗ camera có thể nhìn thấy mà chưa có gì
+        var otherRooms = roots.SelectMany(g => g.GetComponentsInChildren<Room>(true))
+            .Where(r => !r.name.StartsWith(Prefix) && r.GetComponent<Collider2D>() != null)
+            .Select(r => r.GetComponent<Collider2D>().bounds).ToList();
         bool Covered(int x, int y)
         {
             var p = new Vector3Int(x, y, 0);
             if (maps.Any(t => t.HasTile(p))) return true;
-            return owner.ContainsKey(new Vector2Int(x, y));
+            if (owner.ContainsKey(new Vector2Int(x, y))) return true;
+            // Phòng khác không thuộc F3_R (khu ẩn F3_KA...): không được lấp tile vào lòng phòng
+            return otherRooms.Any(b => x + 0.5f > b.min.x && x + 0.5f < b.max.x && y + 0.5f > b.min.y && y + 0.5f < b.max.y);
         }
         int painted = 0;
         var paintedRooms = new HashSet<string>();

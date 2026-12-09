@@ -92,9 +92,11 @@ public class Enemy : Character
         Destroy(gameObject);
         if (itemPrefab != null)
         {
+            Vector3 spawnPosition = new Vector2(0, 1f);
             foreach (var item in itemPrefab)
             {
-                PoolManager.Spawn(item, transform.position, Quaternion.identity);
+                Rigidbody2D itemRb = PoolManager.Spawn(item.GetComponent<Rigidbody2D>(), transform.position + spawnPosition, Quaternion.identity);
+                itemRb.AddForce(new Vector2(UnityEngine.Random.Range(-2f, 2f), 1f) * 2f, ForceMode2D.Impulse);
             }
         }
     }

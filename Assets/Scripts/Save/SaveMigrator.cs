@@ -49,11 +49,6 @@ public static class SaveMigrator
         d.player.owned = new List<string>();
         d.player.equipped = new string[2];
         d.player.unlockedSlots = 1;
-        if (((Ability)d.player.abilities & Ability.SwordWave) != 0)
-        {
-            d.player.owned.Add("skill_sword_wave");
-            d.player.equipped[0] = "skill_sword_wave";
-        }
         d.version = 4;
     }
     //MainMenu dùng để bật/tắt nút Continue.

@@ -46,6 +46,10 @@ public class PlayerMovement
     public bool IsPounding => state == MoveState.PoundWindup || state == MoveState.PoundFall || state == MoveState.PoundLand;
     private bool CanWallJump => state == MoveState.WallSlide || wallCoyote > 0f;
 
+    //Swim
+    public bool IsInWater { get; private set; }
+    public bool IsAtSurface { get; private set; }
+
 
     public PlayerMovement(Player owner, Rigidbody2D rb, LayerMask groundLayer,
         PhysicsMaterial2D fullFriction, PhysicsMaterial2D noFriction,
@@ -100,6 +104,7 @@ public class PlayerMovement
     {
         horizontalInput = input.MoveX;
         IsGrounded = CheckGrounded();
+        CheckWater();
         lockAnim = animLocked;
         SlopeCheck();
         HandleSlopeFriction();
@@ -202,6 +207,23 @@ public class PlayerMovement
     {
         RaycastHit2D hit = Physics2D.Raycast(owner.transform.position, Vector2.down, 0.3f, groundLayer);
         return hit.collider != null;
+    }
+    private void CheckWater()
+    {
+        bool wasInWater = IsInWater;
+        bool wasInWaterSurface = IsAtSurface;
+        Collider2D hit = Physics2D.OverlapPoint(body.bounds.center, owner.waterLayer);
+        Collider2D hitSurface = Physics2D.OverlapPoint(new Vector2(body.bounds.center.x, body.bounds.max.y), owner.waterLayer);
+        IsInWater = hit;
+        IsAtSurface = IsInWater && hitSurface == null;
+        if (IsInWater != wasInWater)
+        {
+            Debug.Log(IsInWater ? "Vào nước" : "Ra khỏi nước");
+        }
+        if (IsAtSurface != wasInWaterSurface)
+        {
+            Debug.Log(IsAtSurface ? "Chạm mặt nước" : "Rời mặt nước");
+        }
     }
     private bool IsBlockedAhead(float dir) => IsBlockedAhead(dir, groundLayer);
     private bool IsBlockedAhead(float dir, LayerMask mask)

@@ -6,38 +6,38 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.Tilemaps;
 
-/// [Tầng 6] Parallax lớp TRƯỚC (đè lên tileset). Chép cách làm của F5Foregrounds, thêm kiểu "Side" (khối ở hai vách).
-///  - Root riêng "______Foreground_F6_____", mỗi phòng một "FG_F6_Rxx". Không chạy lại builder tầng 6
-///    (tránh xoá phần khu ẩn đã đục vào tilemap), không đụng phòng, RoomGlow, camera, nền.
-///  - Lớp đặt ở z âm (gần camera) nên trượt nhanh hơn tile. Vị trí tính theo vùng camera (CamBounds của vcam phòng):
-///      Strip: dải trên chạm mép trên khung hình khi camera lên cao nhất, dải dưới chạm mép dưới khi camera xuống thấp nhất.
-///      Side : khối trái chạm mép trái khung hình khi camera sang trái hết cỡ, khối phải tương tự. Chỉ dùng ở phòng cao 1 hàng
-///             (camera không lên xuống) và chỉ ở vách KHÔNG có cửa, để khối không che đường hầm/vệt sáng.
-///    Gốc mọi khối luôn nằm ngoài khung hình nên không bao giờ thấy chỗ cắt.
+/// [Tầng 6] Parallax lớp TRƯỚC (đè lên tileset), làm theo cách của tầng 3 (F3Foreground):
+///  - Mỗi phòng một gốc "FG_F6_Rxx" có ForegroundScreenLock → KHÓA THEO CHIỀU DỌC màn hình: dải trên luôn ở mép trên,
+///    khối dưới luôn ở mép dưới, dù camera lên xuống (hết cảnh dải biến mất khi camera xuống thấp, hết lệch bậc giữa các khung).
+///    Chiều ngang giữ vị trí thế giới nên vẫn trôi nhanh hơn tile khi camera đi ngang.
+///  - Gốc là con của nhóm nền phòng (Room.background) → bật/tắt cùng nền, phòng bên không lấn sang.
+///  - Kiểu Strip: dải trên LIÊN TỤC suốt bề ngang phòng (ảnh kế tiếp lật ngang, mép khớp) + khối góc dưới CHỈ ở hai đầu phòng
+///    (mép ngoài nằm ngoài màn hình khi camera ở đầu phòng), không còn các cụm rời rạc giữa phòng.
+///    Kiểu Side: khối hai vách (ảnh nguyên khung cắt đôi). Vách có cửa thì bỏ khối ở vách đó.
 ///  - Material Sprites-Default (không nhận đèn) để bóng luôn tối.
-/// Chạy: Tools > Culinaria > F6 Foreground Parallax. Chạy lại được. Tắt tạm: bỏ tick root. Gỡ: xóa root.
+/// Chạy: Tools > Culinaria > F6 Foreground Parallax. Chạy lại được (xóa root cũ ______Foreground_F6_____ nếu còn).
 public static class F6Foregrounds
 {
     const string SceneName = "SixthFloorScene";
     const string ScenePath = "Assets/Scenes/SixthFloorScene.unity";
-    const string RootName = "______Foreground_F6_____";
+    const string OldRootName = "______Foreground_F6_____";
+    const string Prefix = "FG_";
     const string SrcDir = "Assets/Resouces/F6_Foregrounds/";
     const float PPU = 94.1f;          // ảnh gốc cao 941 px = đúng 10 ô = một khung hình
     const float D = 18.7f;            // khoảng cách camera
     const float HalfW = 8.9f, HalfH = 5f;   // nửa khung hình ở z = 0
-    const int SrcCenterX = 836;       // cột giữa của ảnh gốc 1672 px
 
     // ===== Chỉnh ở đây =====
     const float Z = -4f;              // độ sâu (âm = gần camera). Càng âm càng trượt nhanh
     const float TopSize = 1.0f;       // 1 = một bản rộng đúng một khung hình
-    const float BottomSize = 0.6f;    // dải dưới nhỏ hơn để ít che nhân vật và hố dung nham
-    const float BottomSink = 0.3f;    // dải dưới hạ thấp hơn mép khung hình
+    const float BottomSize = 0.75f;   // khối góc dưới ở hai đầu phòng
+    const float BottomSink = 0.3f;    // khối dưới hạ thấp hơn mép khung hình
     const float TopLift = 0.1f;       // dải trên nâng nhẹ để không hở mép
-    const float SideOver = 1.04f;     // khối hai vách phóng nhỉnh hơn khung hình để không hở mép
+    const float Over = 1.04f;         // dư ra ngoài mép trái/phải khung hình
     const float Brightness = 0.9f;    // tô tối thêm
     const int Order = 500;
 
-    enum Mode { Strip, Side }
+    enum Mode { Strip, Side, None }
     /// Phòng camera (sau khi gộp) → khu ảnh + kiểu. F6_R28 (hang rồng, trận trùm cuối) cố ý bỏ trống để không che trận đánh.
     static readonly (string room, string zone, Mode mode)[] Rooms =
     {
@@ -59,16 +59,14 @@ public static class F6Foregrounds
     [MenuItem("Tools/Culinaria/F6 Foreground Parallax")]
     public static void Run()
     {
+        if (EditorApplication.isPlayingOrWillChangePlaymode) { Debug.LogError("[F6FG] Hãy thoát Play Mode trước."); return; }
         var scene = SceneManager.GetSceneByName(SceneName);
         bool opened = false;
         if (!scene.IsValid() || !scene.isLoaded) { scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Additive); opened = true; }
 
         var log = new List<string>();
-        var old = scene.GetRootGameObjects().FirstOrDefault(g => g.name == RootName);
-        bool wasActive = old == null || old.activeSelf;
-        if (old != null) Object.DestroyImmediate(old);
-        var root = new GameObject(RootName);
-        SceneManager.MoveGameObjectToScene(root, scene);
+        var oldRoot = scene.GetRootGameObjects().FirstOrDefault(g => g.name == OldRootName);
+        if (oldRoot != null) { Object.DestroyImmediate(oldRoot); log.Add("Đã xóa root cũ " + OldRootName); }
 
         var unlit = AssetDatabase.GetBuiltinExtraResource<Material>("Sprites-Default.mat");
         var fore = SortingLayer.layers.Where(l => l.name.ToLower().Contains("fore")).Select(l => l.name).FirstOrDefault();
@@ -77,78 +75,86 @@ public static class F6Foregrounds
         if (ground == null) log.Add("Không thấy tilemap F6_Ground: không kiểm tra được cửa ở vách");
 
         var rooms = scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<Room>(true)).ToList();
-        float k = (D + Z) / D;
+        float k = (D + Z) / D, vw = HalfW * k, vh = HalfH * k;
         int n = 0;
-
-        SpriteRenderer Make(Transform parent, string name, Sprite sp, Vector3 pos, float scale, bool flip, int order)
-        {
-            var go = new GameObject(name);
-            go.transform.SetParent(parent, false);
-            go.transform.position = pos;
-            go.transform.localScale = new Vector3(scale, scale, 1);
-            var sr = go.AddComponent<SpriteRenderer>();
-            sr.sprite = sp; sr.flipX = flip;
-            if (unlit != null) sr.sharedMaterial = unlit;
-            sr.color = new Color(Brightness, Brightness, Brightness, 1);
-            sr.sortingLayerName = sortLayer; sr.sortingOrder = order;
-            n++;
-            return sr;
-        }
 
         foreach (var (roomName, zone, mode) in Rooms)
         {
             var room = rooms.FirstOrDefault(r => r.name == roomName);
             if (room == null) { log.Add("Không thấy " + roomName); continue; }
-            var vcam = new SerializedObject(room).FindProperty("vcam").objectReferenceValue as Cinemachine.CinemachineVirtualCamera;
-            var conf = vcam != null ? vcam.GetComponent<Cinemachine.CinemachineConfiner2D>() : null;
-            var shape = conf != null ? conf.m_BoundingShape2D : null;
-            if (shape == null) { log.Add(roomName + ": không có CamBounds"); continue; }
-            var b = shape.bounds;
-            float camX0 = Mathf.Min(b.min.x + HalfW, b.center.x), camX1 = Mathf.Max(b.max.x - HalfW, b.center.x);
+            var so = new SerializedObject(room);
+            var group = so.FindProperty("background").objectReferenceValue as GameObject;
+            var vcam = so.FindProperty("vcam").objectReferenceValue as Cinemachine.CinemachineVirtualCamera;
+            var shape = vcam != null && vcam.GetComponent<Cinemachine.CinemachineConfiner2D>() is Cinemachine.CinemachineConfiner2D cf ? cf.m_BoundingShape2D : null;
+            if (group == null || shape == null) { log.Add(roomName + ": thiếu nhóm nền hoặc CamBounds"); continue; }
+            foreach (Transform t in group.transform.Cast<Transform>().ToList()) if (t.name.StartsWith(Prefix)) Object.DestroyImmediate(t.gameObject);
+            if (mode == Mode.None) continue;
 
-            var fg = new GameObject("FG_" + roomName);
-            fg.transform.SetParent(root.transform, false);
+            var b = shape.bounds;
+            float cx0 = b.min.x + HalfW, cx1 = b.max.x - HalfW, cy0 = b.min.y + HalfH, cy1 = b.max.y - HalfH;
+            if (cx1 < cx0) cx0 = cx1 = b.center.x;
+            if (cy1 < cy0) cy0 = cy1 = b.center.y;
+            float refY = cy0;   // xếp mảnh theo camera thấp nhất; lúc chạy ForegroundScreenLock bám theo độ cao camera
+
+            var rootGo = new GameObject(Prefix + roomName);
+            rootGo.transform.SetParent(group.transform, false);
+            rootGo.transform.position = Vector3.zero;
+            var gs = group.transform.lossyScale;
+            rootGo.transform.localScale = new Vector3(1f / gs.x, 1f / gs.y, 1f);
+            rootGo.AddComponent<ForegroundScreenLock>().SetReference(refY);
+            var root = rootGo.transform;
+
+            void Make(string name, Sprite sp, float x, float y, float scale, bool flip, int order)
+            {
+                var go = new GameObject(name);
+                go.transform.SetParent(root, false);
+                go.transform.position = new Vector3(x, y, Z);
+                go.transform.localScale = new Vector3(scale, scale, 1);
+                var sr = go.AddComponent<SpriteRenderer>();
+                sr.sprite = sp; sr.flipX = flip;
+                if (unlit != null) sr.sharedMaterial = unlit;
+                sr.color = new Color(Brightness, Brightness, Brightness, 1);
+                sr.sortingLayerName = sortLayer; sr.sortingOrder = order;
+                n++;
+            }
+            bool doorL = HasDoor(ground, b.min.x + 0.6f, b.min.y, b.max.y), doorR = HasDoor(ground, b.max.x - 0.6f, b.min.y, b.max.y);
 
             if (mode == Mode.Side)
             {
-                float s = k * SideOver;
+                float s = k * Over;
                 foreach (var (file, c0, c1, anchor) in SidePieces[zone])
                 {
                     var sp = Load(file, log); if (sp == null) continue;
-                    float camX = anchor == 'L' ? camX0 : anchor == 'R' ? camX1 : (camX0 + camX1) / 2f;
-                    // Đo chiều cao vùng camera ở sát vách (tránh dải lấn ở lỗ trần/sàn giữa phòng làm sai số đo)
-                    float wallX = anchor == 'R' ? b.max.x - 0.6f : b.min.x + 0.6f;
-                    if (!Span(shape, wallX, b, out float yLo, out float yHi)) { log.Add($"{roomName} {anchor}: không đo được vùng camera"); continue; }
-                    if (yHi - yLo > 10.6f) { log.Add($"{roomName} {anchor}: phòng cao hơn 1 hàng → bỏ"); continue; }
-                    if (anchor != 'M' && HasDoor(ground, anchor == 'L' ? b.min.x + 0.5f : b.max.x - 0.5f, yLo, yHi)) { log.Add($"{roomName} vách {anchor}: có cửa → bỏ"); continue; }
-                    float camY = (yLo + yHi) / 2f;
-                    float x = camX + ((c0 + c1) / 2f - SrcCenterX) / PPU * s;
-                    Make(fg.transform, $"Side{anchor}_{zone}", sp, new Vector3(x, camY, Z), s, false, Order + 2);
+                    if ((anchor == 'L' && doorL) || (anchor == 'R' && doorR)) { log.Add($"{roomName} vách {anchor}: có cửa → bỏ"); continue; }
+                    float camX = anchor == 'L' ? cx0 : anchor == 'R' ? cx1 : (cx0 + cx1) / 2f;
+                    float x = camX + ((c0 + c1) / 2f - 836f) / PPU * s;
+                    Make($"Side{anchor}_{zone}", sp, x, refY, s, false, Order + 2);
                 }
                 continue;
             }
 
-            foreach (bool top in new[] { true, false })
+            // Dải trên liên tục
+            var top = Load($"{zone}_Top", log);
+            if (top != null)
             {
-                float size = top ? TopSize : BottomSize;
-                float x0 = camX0 - HalfW * k, x1 = camX1 + HalfW * k;
-                var sp = Load($"{zone}_{(top ? "Top" : "Bottom")}", log); if (sp == null) continue;
-                float w = sp.bounds.size.x * size * k;
+                float s = TopSize * k, w = top.bounds.size.x * s, h = top.bounds.size.y * s;
+                float x0 = cx0 - vw * Over, x1 = cx1 + vw * Over;
                 int cnt = Mathf.Max(1, Mathf.CeilToInt((x1 - x0) / w - 0.01f));
-                float start = (x0 + x1) / 2f - cnt * w / 2f;
-                for (int i = 0; i < cnt; i++)
-                {
-                    float cx = start + w * (i + 0.5f);
-                    float h = sp.bounds.size.y * size * k;
-                    float camX = Mathf.Clamp(cx, camX0, camX1);
-                    if (!Span(shape, camX, b, out float yLo, out float yHi)) { yLo = b.min.y; yHi = b.max.y; }
-                    float y = top ? (Mathf.Max(yHi - HalfH, yLo + HalfH) + HalfH * k + TopLift * k) - h / 2f
-                                  : (Mathf.Min(yLo + HalfH, yHi - HalfH) - HalfH * k - BottomSink * k) + h / 2f;
-                    Make(fg.transform, $"{(top ? "Top" : "Bottom")}_{zone}_{i}", sp, new Vector3(cx, y, Z), size * k, i % 2 == 1, Order + (top ? 1 : 0));
-                }
+                float start = (x0 + x1) / 2f - cnt * w / 2f, y = refY + vh + TopLift * k - h / 2f;
+                for (int i = 0; i < cnt; i++) Make($"Top_{zone}_{i}", top, start + w * (i + 0.5f), y, s, i % 2 == 1, Order + 1);
+            }
+            // Khối góc dưới: chỉ ở hai đầu phòng
+            foreach (var (piece, left) in new[] { ("BottomL", true), ("BottomR", false) })
+            {
+                if ((left && doorL) || (!left && doorR)) { log.Add($"{roomName} góc dưới {(left ? "trái" : "phải")}: vách có cửa → bỏ"); continue; }
+                var sp = Load($"{zone}_{piece}", log); if (sp == null) continue;
+                float s = BottomSize * k, w = sp.bounds.size.x * s, h = sp.bounds.size.y * s;
+                float x = left ? cx0 - vw * Over + w / 2f : cx1 + vw * Over - w / 2f;
+                float y = refY - vh - BottomSink * k + h / 2f;
+                Make($"{piece}_{zone}", sp, x, y, s, false, Order);
             }
         }
-        root.SetActive(wasActive);
+
         EditorSceneManager.MarkSceneDirty(scene);
         if (opened) { EditorSceneManager.SaveScene(scene); EditorSceneManager.CloseScene(scene, true); log.Add("Đã lưu và đóng SixthFloorScene"); }
         else log.Add("Scene đang mở: chưa lưu, kiểm tra rồi Ctrl+S");
@@ -163,19 +169,6 @@ public static class F6Foregrounds
         for (int y = Mathf.CeilToInt(yLo + 0.5f); y < Mathf.FloorToInt(yHi - 0.5f); y++)
             if (!ground.HasTile(new Vector3Int(cx, y, 0))) return true;
         return false;
-    }
-
-    /// Đoạn dọc liên tục của vùng camera tại cột x (lấy đoạn dài nhất). Giống F5Foregrounds.
-    static bool Span(Collider2D c, float x, Bounds b, out float lo, out float hi)
-    {
-        lo = hi = 0; float best = -1; bool inside = false; float s = 0;
-        for (float y = b.min.y - 0.25f; y <= b.max.y + 0.5f; y += 0.25f)
-        {
-            bool p = c.OverlapPoint(new Vector2(x, y));
-            if (p && !inside) { inside = true; s = y; }
-            if (!p && inside) { inside = false; if (y - s > best) { best = y - s; lo = s; hi = y - 0.25f; } }
-        }
-        return best > 0;
     }
 
     static readonly Dictionary<string, Sprite> cache = new Dictionary<string, Sprite>();

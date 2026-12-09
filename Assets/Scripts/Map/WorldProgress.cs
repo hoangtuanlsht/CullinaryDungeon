@@ -16,7 +16,7 @@ public static class WorldProgress
     public static bool HasFlag(string id) => !string.IsNullOrEmpty(id) && flags.Contains(id);
     public static void SetFlag(string id)
     {
-        if (!string.IsNullOrEmpty(id)) flags.Add(id);
+        if (string.IsNullOrEmpty(id)) return;
         if (flags.Add(id)) OnFlagSet?.Invoke(id);
     }
     public static IReadOnlyCollection<string> VisitedRooms => visitedRooms;

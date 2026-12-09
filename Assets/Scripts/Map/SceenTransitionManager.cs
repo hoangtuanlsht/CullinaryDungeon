@@ -24,7 +24,7 @@ public class SceneTransitionManager : Singleton<SceneTransitionManager>
         Vector2 velocityBefore = player.rb.velocity;
         player.BeginTransition();
 
-        yield return fader.FadeTo(1f, fadeDuration);
+        yield return fader.FadeTo(2f, fadeDuration);
 
         // 1) Unload tầng cũ TRƯỚC: các tầng có thể dùng chung vùng tọa độ, load trước thì 2 tầng chồng lên nhau.
         if (fromScene.IsValid() && fromScene.isLoaded)

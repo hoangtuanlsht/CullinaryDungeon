@@ -1,0 +1,596 @@
+{
+    "items": [
+        {
+            "path": "______Art_F5_____/Houses#1/House_R10_2#6/f5_wall2_Tiled#0",
+            "order": -31
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R10_2#6/f5_gable#1",
+            "order": -30
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R10_2#6/f5_gableSlate#2",
+            "order": -29
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R10_2#6/f5_doorArch#3",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R10_2#6/f5_winArch#4",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R10_2#6/f5_winArch#5",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R10_23#7/f5_wall3_Tiled#0",
+            "order": -31
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R10_23#7/f5_gable#1",
+            "order": -30
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R10_23#7/f5_gableSlate#2",
+            "order": -29
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R10_23#7/f5_doorWood#3",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R10_23#7/f5_winMid#4",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R10_23#7/f5_winBig#5",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R10_23#7/f5_winBig#6",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Props#2/s_bench#54",
+            "order": -5
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R10_56#8/f5_wall2_Tiled#0",
+            "order": -31
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R10_56#8/f5_gable#1",
+            "order": -30
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R10_56#8/f5_gableSlate#2",
+            "order": -29
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R10_56#8/f5_doorArch#3",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R10_56#8/f5_winArch#4",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R10_56#8/f5_winArch#5",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R10_56#8/f5_winArch#6",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R10_56#8/f5_winArch#7",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R10_56#8/f5_winArch#8",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R12_20#9/f5_wall3_Tiled#0",
+            "order": -31
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R12_20#9/f5_gable#1",
+            "order": -30
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R12_20#9/f5_gableSlate#2",
+            "order": -29
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R12_20#9/f5_doorWood#3",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R12_20#9/f5_winMid#4",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R12_20#9/f5_winBig#5",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R12_20#9/f5_winBig#6",
+            "order": -28
+        },
+        {
+            "path": "______Room_F5_____/F5_R10#3/MapFX#6/torch (phố rèn R12)#2",
+            "order": 0
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R12_37#10/f5_wall2_Tiled#0",
+            "order": -31
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R12_37#10/f5_gable#1",
+            "order": -30
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R12_37#10/f5_gableSlate#2",
+            "order": -29
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R12_37#10/f5_doorArch#3",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R12_37#10/f5_winArch#4",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R12_37#10/f5_winArch#5",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R12_54#11/f5_wall3_Tiled#0",
+            "order": -31
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R12_54#11/f5_gable#1",
+            "order": -30
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R12_54#11/f5_gableSlate#2",
+            "order": -29
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R12_54#11/f5_doorWood#3",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R12_54#11/f5_winMid#4",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R12_54#11/f5_winBig#5",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R12_54#11/f5_winBig#6",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R13_4#12/f5_wall0_Tiled#0",
+            "order": -31
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R13_4#12/f5_gable#1",
+            "order": -30
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R13_4#12/f5_gableSlate#2",
+            "order": -29
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R13_4#12/f5_doorWood#3",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R13_4#12/f5_winMid#4",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R13_4#12/f5_winBig#5",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R13_4#12/f5_winBig#6",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R13_4#12/f5_winBig#7",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R13_4#12/f5_winBig#8",
+            "order": -28
+        },
+        {
+            "path": "______Room_F5_____/F5_R10#3/MapFX#6/torch (quán rượu R13)#3",
+            "order": 0
+        },
+        {
+            "path": "______Art_F5_____/Props#2/s_sign#68",
+            "order": -5
+        },
+        {
+            "path": "______Art_F5_____/Props#2/g_barrel#69",
+            "order": -5
+        },
+        {
+            "path": "______Art_F5_____/Props#2/g_barrelSide#70",
+            "order": -5
+        },
+        {
+            "path": "______Art_F5_____/Props#2/g_bench#71",
+            "order": -5
+        },
+        {
+            "path": "______Art_F5_____/Props#2/g_candelabra#72",
+            "order": -5
+        },
+        {
+            "path": "______Art_F5_____/Props#2/g_bench#73",
+            "order": -5
+        },
+        {
+            "path": "______Art_F5_____/Props#2/s_bottle2#74",
+            "order": -5
+        },
+        {
+            "path": "______Art_F5_____/Props#2/s_bottle3#75",
+            "order": -5
+        },
+        {
+            "path": "______Art_F5_____/Props#2/g_fireplace0#76",
+            "order": -6
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R13_38#13/f5_wall3_Tiled#0",
+            "order": -31
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R13_38#13/f5_gable#1",
+            "order": -30
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R13_38#13/f5_gableSlate#2",
+            "order": -29
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R13_38#13/f5_chimneySlate#3",
+            "order": -32
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R13_38#13/f5_doorWood#4",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R13_38#13/f5_winMid#5",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R13_38#13/f5_winBig#6",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R15_13#14/f5_wall2_Tiled#0",
+            "order": -31
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R15_13#14/f5_gable#1",
+            "order": -30
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R15_13#14/f5_gableSlate#2",
+            "order": -29
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R15_13#14/f5_doorArch#3",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R15_13#14/f5_winArch#4",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R15_47#15/f5_wall3_Tiled#0",
+            "order": -31
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R15_47#15/f5_gable#1",
+            "order": -30
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R15_47#15/f5_gableSlate#2",
+            "order": -29
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R15_47#15/f5_doorWood#3",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R15_47#15/f5_winBig#4",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R15_47#15/f5_winBig#5",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R15_58#16/f5_wall2_Tiled#0",
+            "order": -31
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R15_58#16/f5_gable#1",
+            "order": -30
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R15_58#16/f5_gableSlate#2",
+            "order": -29
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R15_58#16/f5_doorArch#3",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R15_58#16/f5_winArch#4",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Props#2/s_rubble2#89",
+            "order": -5
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R17_2#17/f5_wall1_Tiled#0",
+            "order": -31
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R17_2#17/f5_gable#1",
+            "order": -30
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R17_2#17/f5_doorWood#2",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R17_2#17/f5_winMid#3",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R17_2#17/f5_winBig#4",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R17_2#17/f5_winBig#5",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R17_2#17/f5_winFlower#6",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R17_2#17/f5_winFlower#7",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Props#2/g_bookshelf1#95",
+            "order": -5
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R17_20#18/f5_wall0_Tiled#0",
+            "order": -31
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R17_20#18/f5_gable#1",
+            "order": -30
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R17_20#18/f5_doorWood#2",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R17_20#18/f5_winMid#3",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R17_20#18/f5_winBig#4",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R17_20#18/f5_winBig#5",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R17_20#18/f5_winFlower#6",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R17_20#18/f5_winFlower#7",
+            "order": -28
+        },
+        {
+            "path": "______Room_F5_____/F5_R16#6/MapFX#8/key-glint (F5_Chest05)#6",
+            "order": 2
+        },
+        {
+            "path": "______Art_F5_____/Props#2/g_fireplaceOff#96",
+            "order": -5
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R17_38#19/f5_wall1_Tiled#0",
+            "order": -31
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R17_38#19/f5_gable#1",
+            "order": -30
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R17_38#19/f5_chimney#2",
+            "order": -32
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R17_38#19/f5_doorWood#3",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R17_38#19/f5_winMid#4",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R17_38#19/f5_winFlower#5",
+            "order": -28
+        },
+        {
+            "path": "______Room_F5_____/F5_R16#6/MapFX#8/torch (nhà dân R17)#2",
+            "order": 0
+        },
+        {
+            "path": "______Art_F5_____/Props#2/s_pot2#94",
+            "order": -5
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R18_3#20/f5_wall0_Tiled#0",
+            "order": -31
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R18_3#20/f5_gable#1",
+            "order": -30
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R18_3#20/f5_doorWood#2",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R18_18#21/f5_wall1_Tiled#0",
+            "order": -31
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R18_18#21/f5_gable#1",
+            "order": -30
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R18_18#21/f5_doorWood#2",
+            "order": -28
+        },
+        {
+            "path": "______Room_F5_____/F5_R16#6/MapFX#8/torch (hẻm thịt R18)#3",
+            "order": 0
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R18_34#22/f5_wall0_Tiled#0",
+            "order": -31
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R18_34#22/f5_gable#1",
+            "order": -30
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R18_34#22/f5_doorWood#2",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R19_2#23/f5_wall1_Tiled#0",
+            "order": -31
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R19_2#23/f5_gable#1",
+            "order": -30
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R19_2#23/f5_doorWood#2",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R19_2#23/f5_winMid#3",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R19_2#23/f5_winBig#4",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R19_2#23/f5_winBig#5",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R19_2#23/f5_winFlower#6",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R19_2#23/f5_winFlower#7",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R19_20#24/f5_wall0_Tiled#0",
+            "order": -31
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R19_20#24/f5_gable#1",
+            "order": -30
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R19_20#24/f5_doorWood#2",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R19_20#24/f5_winMid#3",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R19_20#24/f5_winFlower#4",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R19_56#25/f5_wall1_Tiled#0",
+            "order": -31
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R19_56#25/f5_gable#1",
+            "order": -30
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R19_56#25/f5_doorWood#2",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R19_56#25/f5_winMid#3",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R19_56#25/f5_winBig#4",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R19_56#25/f5_winFlower#5",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R19_73#26/f5_wall0_Tiled#0",
+            "order": -31
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R19_73#26/f5_gable#1",
+            "order": -30
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R19_73#26/f5_doorWood#2",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R19_73#26/f5_winMid#3",
+            "order": -28
+        },
+        {
+            "path": "______Art_F5_____/Houses#1/House_R19_73#26/f5_winFlower#4",
+            "order": -28
+        }
+    ]
+}

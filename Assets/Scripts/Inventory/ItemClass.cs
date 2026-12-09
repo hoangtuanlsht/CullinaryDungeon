@@ -7,11 +7,13 @@ public class ItemClass : MonoBehaviour, IPoolable
     public ItemItem itemData; // Bạn kéo file ScriptableObject vật phẩm vào ô này trong Inspector
     public int amount = 1;
     public Rigidbody2D rb;
+    private Collider2D col;
     public LayerMask groundLayer;
     
     public void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        col = GetComponent<Collider2D>();
     }
     public void OnSpawned()
     {
@@ -35,13 +37,10 @@ public class ItemClass : MonoBehaviour, IPoolable
     
     private bool CheckGrounded()
     {
-        RaycastHit2D hit = Physics2D.Raycast(transform.position, Vector2.down, 0.5f, groundLayer);
-
-        if (hit.collider != null)
-        {
-            return true;
-        }
-        return false;
+        Bounds b = col.bounds;
+        // tia bắt đầu từ đáy collider, chỉ dò thêm một chút
+        Vector2 origin = new Vector2(b.center.x, b.min.y);
+        return Physics2D.Raycast(origin, Vector2.down, 0.05f, groundLayer);
     }
 
 }
