@@ -27,6 +27,7 @@ public class PlayerMovement
     [Header("Jump & Movement")]
     private bool isJumping;
     private float horizontalInput;
+    private float verticalInput;
     private float currentSpeed;
     private bool canCutJump;      // mỗi lần nhảy chỉ được cắt 1 lần
     private bool cutRequested;    // đã nhả Space trước khi lực nhảy kịp áp
@@ -34,7 +35,7 @@ public class PlayerMovement
 
     [Header("Sound")]
     private bool isPlayFootStep;
-    private enum MoveState { Normal, WallSlide, WallJumpLock,Recoil, PoundWindup, PoundFall, PoundLand }
+    private enum MoveState { Normal, WallSlide, WallJumpLock,Recoil, PoundWindup, PoundFall, PoundLand,Swim }
 
     [Header("State machine (Module 7)")]
     private MoveState state = MoveState.Normal;
@@ -103,6 +104,7 @@ public class PlayerMovement
     public void PhysicsTick(bool blockMovement, bool animLocked)
     {
         horizontalInput = input.MoveX;
+        verticalInput = input.MoveY;
         IsGrounded = CheckGrounded();
         CheckWater();
         lockAnim = animLocked;
@@ -112,6 +114,7 @@ public class PlayerMovement
         if (blockMovement)
         {
             // Bị đánh / chết / đang đánh giữa chừng → huỷ trạng thái đặc biệt
+            if (state == MoveState.Swim) return; // bơi thì vẫn bơi, không huỷ
             if (state != MoveState.Normal) SetState(MoveState.Normal);
             wallJumpRequested = false;
             return;
@@ -188,6 +191,8 @@ public class PlayerMovement
     }
     private void SetState(MoveState next, float duration = 0f)
     {
+        if (state == MoveState.Swim && next != MoveState.Swim) ExitWater();
+        if (state != MoveState.Swim && next == MoveState.Swim) EnterWater();
         state = next;
         stateTimer = duration;
     }
@@ -198,7 +203,7 @@ public class PlayerMovement
         isJumping = false;
         canCutJump = false; 
         cutRequested = false;
-        state = MoveState.Normal;
+        SetState(MoveState.Normal);
         wallJumpRequested = false;
         wallCoyote = 0f;
         StopFootStepIfPlaying();
@@ -216,7 +221,18 @@ public class PlayerMovement
         Collider2D hitSurface = Physics2D.OverlapPoint(new Vector2(body.bounds.center.x, body.bounds.max.y), owner.waterLayer);
         IsInWater = hit;
         IsAtSurface = IsInWater && hitSurface == null;
-        
+        if(IsInWater && owner.Abilities.Has(Ability.Swim))
+        {
+            if (state != MoveState.Swim) SetState(MoveState.Swim);
+        }
+        else if(IsAtSurface && owner.Abilities.Has(Ability.Swim))
+        {
+            rb.velocity = new Vector2(rb.velocity.x, Mathf.Min(owner.SwimSpeedY,0));
+        }
+        else
+        {
+            if (state == MoveState.Swim) SetState(MoveState.Normal);
+        }
         if (IsInWater != wasInWater)
         {
             Debug.Log(IsInWater ? "Vào nước" : "Ra khỏi nước");
@@ -337,6 +353,35 @@ public class PlayerMovement
                 if (stateTimer <= 0f) { SetState(MoveState.Normal); return false; }
                 return true;
 
+            case MoveState.Swim:
+                float vx = rb.velocity.x;
+                float vy = rb.velocity.y;
+                if (Mathf.Abs(horizontalInput) > 0.1f)
+                {
+                    vx = horizontalInput * owner.SwimSpeedX * Time.fixedDeltaTime;
+                }
+                if(Mathf.Abs(verticalInput) > 0.1f)
+                {
+                    vy = verticalInput * owner.SwimSpeedY * Time.fixedDeltaTime;
+                }
+
+                if (IsAtSurface) vy = Mathf.Min(vy, 0f);   // chạm mặt nước thì không cho bơi lên nữa
+                rb.velocity = new Vector2(vx, vy);
+                
+                if(Mathf.Abs(horizontalInput) > 0.1f)
+                {
+                    owner.transform.localScale = new Vector3(horizontalInput > 0 ? 1f : -1f, 1f, 1f);
+
+                }
+                
+                if (Mathf.Abs(horizontalInput) < 0.1f && Mathf.Abs(verticalInput) < 0.1f)
+                {
+                    PlayAnim("SwimIdle");
+                }
+                else
+                    PlayAnim("Swim");
+                
+                return true;
             default:    // Normal
                 if (wallJumpRequested)
                 {
@@ -392,6 +437,19 @@ public class PlayerMovement
     {
         canCutJump = false;
         rb.velocity = new Vector2(rb.velocity.x, rb.velocity.y * 0.5f);
+    }
+    private void EnterWater()
+    {
+        rb.gravityScale = owner.SwimGravityScale;
+        rb.drag = owner.SwimDrag;
+        isJumping = false;
+        wallJumpRequested = false;
+        StopFootStep();
+    }
+    private void ExitWater()
+    {
+        rb.gravityScale = owner.NormalGravityScale;
+        rb.drag = owner.NormalDrag;
     }
     private void StartFootStep()
     {

@@ -109,6 +109,19 @@ public class Player : Character
     public PlayerSkills Skills => skills;
     [Header("Swim")]
     [SerializeField] public LayerMask waterLayer;
+    [SerializeField] private float swimSpeedX = 120f;
+    [SerializeField] private float swimSpeedY = 100f;
+     private float normalGravityScale;
+    [SerializeField] private float swimGravityScale = 0.15f;
+     private float normalDrag;
+    [SerializeField] private float swimDrag = 4f;
+    public float SwimSpeedX => swimSpeedX;
+    public float SwimSpeedY => swimSpeedY;
+    public float NormalGravityScale => normalGravityScale;
+    public float SwimGravityScale => swimGravityScale;
+    public float NormalDrag => normalDrag;
+    public float SwimDrag => swimDrag;
+
 
 
     [ContextMenu("Unlock all slot")]    
@@ -128,6 +141,8 @@ public class Player : Character
     public void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        normalGravityScale = rb.gravityScale;
+        normalDrag = rb.drag;
         // trong Awake(), ngay sau rb = GetComponent<Rigidbody2D>();
         input = GetComponent<PlayerInputReader>();
         attackOnHit = attackArea.GetComponent<AttackArea>();
