@@ -227,6 +227,10 @@ public class Player : Character
         if (controlLocked) return;
         bool blockMovement = isDead || isHurt || combat.IsDefending;
         movement.PhysicsTick(blockMovement , combat.IsBusy);
+        if(!abilities.Has(Ability.Swim) && movement.IsInWater)
+        {
+           DieByHazard();
+        }
         float maxFallSpeed = movement.IsPounding ? poundSpeed : 15f; if (rb.velocity.y < -maxFallSpeed)
         {
             rb.velocity = new Vector2(rb.velocity.x, -maxFallSpeed);
@@ -273,6 +277,14 @@ public class Player : Character
         base.OnDeath();
         isDead = true;
         //Invoke("OnInit",2f);
+        ScheduleRespawn(2f);
+    }
+    private void DieByHazard()
+    {
+        if (isDead) return;
+        ChangedAnim("Dead");
+        isDead = true;
+        Debug.Log("Dead");
         ScheduleRespawn(2f);
     }
     public override void OnHit(float damage, UnityEngine.Transform attacker)
@@ -400,12 +412,7 @@ public class Player : Character
         }
         if (collision.CompareTag("DeadZone"))
         {
-            //health = 0;
-            ChangedAnim("Dead");
-            isDead = true;
-            Debug.Log("Dead");
-            //Invoke("OnInit", 2f);
-            ScheduleRespawn(2f);
+            DieByHazard();
         }
         interaction.HandleTriggerEnter(collision);
     }

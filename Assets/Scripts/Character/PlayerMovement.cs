@@ -216,6 +216,7 @@ public class PlayerMovement
         Collider2D hitSurface = Physics2D.OverlapPoint(new Vector2(body.bounds.center.x, body.bounds.max.y), owner.waterLayer);
         IsInWater = hit;
         IsAtSurface = IsInWater && hitSurface == null;
+        
         if (IsInWater != wasInWater)
         {
             Debug.Log(IsInWater ? "Vào nước" : "Ra khỏi nước");
