@@ -111,12 +111,15 @@ public class Player : Character
     [SerializeField] public LayerMask waterLayer;
     [SerializeField] private float swimSpeedX = 120f;
     [SerializeField] private float swimSpeedY = 100f;
+    [SerializeField] private float swimDashSpeed = 220f;
      private float normalGravityScale;
     [SerializeField] private float swimGravityScale = 0.15f;
      private float normalDrag;
     [SerializeField] private float swimDrag = 4f;
+
     public float SwimSpeedX => swimSpeedX;
     public float SwimSpeedY => swimSpeedY;
+    public float SwimDashSpeed => swimDashSpeed;    
     public float NormalGravityScale => normalGravityScale;
     public float SwimGravityScale => swimGravityScale;
     public float NormalDrag => normalDrag;
@@ -191,15 +194,15 @@ public class Player : Character
         bool canAttack = !combat.IsDefending && !movement.IsPounding && !isHurt && !isDead
                          && !PauseController.IsGamePause;
         combat.Tick(canAttack);
-        if (input.DefendHeld && isGrounded && !combat.IsAttacking && !isHurt && !isDead && !combat.IsDefending)
+        if (input.DefendHeld && (isGrounded || movement.IsInWater) && !combat.IsAttacking && !isHurt && !isDead && !combat.IsDefending)
         {
             combat.TryDefend();
         }
-        if (input.Skill1Pressed && isGrounded && !combat.IsAttacking && !isHurt && !isDead && !combat.IsDefending && !PauseController.IsGamePause)
+        if (input.Skill1Pressed && (isGrounded || movement.IsInWater) && !combat.IsAttacking && !isHurt && !isDead && !combat.IsDefending && !PauseController.IsGamePause)
         {
             combat.TryCastSkill(0);
         }
-        if (input.Skill2Pressed && isGrounded && !combat.IsAttacking && !isHurt && !isDead && !combat.IsDefending && !PauseController.IsGamePause)
+        if (input.Skill2Pressed && (isGrounded || movement.IsInWater) && !combat.IsAttacking && !isHurt && !isDead && !combat.IsDefending && !PauseController.IsGamePause)
         {
             combat.TryCastSkill(1);
         }
@@ -213,7 +216,7 @@ public class Player : Character
             {
                 menuSkill.SetActive(false);          // đang mở -> đóng
             }
-            else if (!PauseController.IsGamePause && !isHurt && isGrounded
+            else if (!PauseController.IsGamePause && !isHurt && (isGrounded||movement.IsInWater)
                      && !combat.IsAttacking && !combat.IsDefending && !IsDead)
             {
                 menuSkill.SetActive(true);           // đang đóng -> mở

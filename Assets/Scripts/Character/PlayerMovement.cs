@@ -35,7 +35,7 @@ public class PlayerMovement
 
     [Header("Sound")]
     private bool isPlayFootStep;
-    private enum MoveState { Normal, WallSlide, WallJumpLock,Recoil, PoundWindup, PoundFall, PoundLand,Swim }
+    private enum MoveState { Normal, WallSlide, WallJumpLock,Recoil, PoundWindup, PoundFall, PoundLand,Swim,SwimDash }
 
     [Header("State machine (Module 7)")]
     private MoveState state = MoveState.Normal;
@@ -50,7 +50,10 @@ public class PlayerMovement
     //Swim
     public bool IsInWater { get; private set; }
     public bool IsAtSurface { get; private set; }
-
+    public bool swimJumpRequested { get; private set; }
+    private bool swimDashRequested = false;
+    private Cooldown dashCd;
+    private static bool IsWaterState(MoveState s) => s == MoveState.Swim || s == MoveState.SwimDash;
 
     public PlayerMovement(Player owner, Rigidbody2D rb, LayerMask groundLayer,
         PhysicsMaterial2D fullFriction, PhysicsMaterial2D noFriction,
@@ -70,6 +73,19 @@ public class PlayerMovement
     /// Gọi trong Update() của Player — chỉ đọc input nhảy, y hệt logic gốc.
     public void ReadJumpInput()
     {
+        if(IsWaterState(state))
+        {
+            if (input.JumpPressed && IsAtSurface)
+            {
+                swimJumpRequested = true;
+                return;
+            }
+            if(input.JumpPressed && !IsAtSurface)
+            {
+                swimDashRequested = true;
+            }
+            return;
+        }
         if (IsGrounded && rb.velocity.y <= 0.1f)
         {
             owner.isDoubleJump = true;
@@ -114,7 +130,7 @@ public class PlayerMovement
         if (blockMovement)
         {
             // Bị đánh / chết / đang đánh giữa chừng → huỷ trạng thái đặc biệt
-            if (state == MoveState.Swim) return; // bơi thì vẫn bơi, không huỷ
+            if (IsWaterState(state)) return; // bơi thì vẫn bơi, không huỷ
             if (state != MoveState.Normal) SetState(MoveState.Normal);
             wallJumpRequested = false;
             return;
@@ -191,8 +207,8 @@ public class PlayerMovement
     }
     private void SetState(MoveState next, float duration = 0f)
     {
-        if (state == MoveState.Swim && next != MoveState.Swim) ExitWater();
-        if (state != MoveState.Swim && next == MoveState.Swim) EnterWater();
+        if (IsWaterState(state) && !IsWaterState(next)) ExitWater();
+        if (!IsWaterState(state) && IsWaterState(next)) EnterWater();
         state = next;
         stateTimer = duration;
     }
@@ -223,15 +239,14 @@ public class PlayerMovement
         IsAtSurface = IsInWater && hitSurface == null;
         if(IsInWater && owner.Abilities.Has(Ability.Swim))
         {
-            if (state != MoveState.Swim) SetState(MoveState.Swim);
-        }
-        else if(IsAtSurface && owner.Abilities.Has(Ability.Swim))
-        {
-            rb.velocity = new Vector2(rb.velocity.x, Mathf.Min(owner.SwimSpeedY,0));
+            if (!IsWaterState(state) && rb.velocity.y <= 0)
+            {
+                SetState(MoveState.Swim);
+            }
         }
         else
         {
-            if (state == MoveState.Swim) SetState(MoveState.Normal);
+            if (IsWaterState(state)) SetState(MoveState.Normal);
         }
         if (IsInWater != wasInWater)
         {
@@ -360,28 +375,54 @@ public class PlayerMovement
                 {
                     vx = horizontalInput * owner.SwimSpeedX * Time.fixedDeltaTime;
                 }
-                if(Mathf.Abs(verticalInput) > 0.1f)
+                if (Mathf.Abs(verticalInput) > 0.1f)
                 {
                     vy = verticalInput * owner.SwimSpeedY * Time.fixedDeltaTime;
                 }
-
                 if (IsAtSurface) vy = Mathf.Min(vy, 0f);   // chạm mặt nước thì không cho bơi lên nữa
                 rb.velocity = new Vector2(vx, vy);
-                
-                if(Mathf.Abs(horizontalInput) > 0.1f)
+
+                if (Mathf.Abs(horizontalInput) > 0.1f)
                 {
                     owner.transform.localScale = new Vector3(horizontalInput > 0 ? 1f : -1f, 1f, 1f);
 
                 }
-                
+
+                if (IsAtSurface && swimJumpRequested)
+                {
+                    rb.velocity = new Vector2(rb.velocity.x, 0);
+                    rb.AddForce(owner.jumpForce * Vector2.up, ForceMode2D.Impulse);
+                    SetState(MoveState.Normal);
+                    PlayAnim("Jump");
+                    return true;
+                }
+                if (swimDashRequested)
+                {
+                    swimDashRequested = false;
+                    //if (IsAtSurface && rb.velocity.y > 0f) rb.velocity = new Vector2(rb.velocity.x, 0f);
+                    if (dashCd.IsReady)
+                    {
+                        Vector2 dir = new Vector2(horizontalInput, verticalInput);
+                        if (dir.sqrMagnitude < 0.01f) dir = Vector2.up;
+                        rb.velocity = dir.normalized * owner.SwimDashSpeed * Time.fixedDeltaTime;               
+                        dashCd.Start(1f);
+                        SetState(MoveState.SwimDash, 0.25f);
+                        PlayAnim("SwimDash");
+                        return true;
+                    }
+                }
                 if (Mathf.Abs(horizontalInput) < 0.1f && Mathf.Abs(verticalInput) < 0.1f)
                 {
                     PlayAnim("SwimIdle");
                 }
                 else
                     PlayAnim("Swim");
-                
+
                 return true;
+            case MoveState.SwimDash:
+                if(stateTimer <= 0f) { SetState(MoveState.Swim); return true; }
+                return true;
+            
             default:    // Normal
                 if (wallJumpRequested)
                 {
@@ -396,6 +437,7 @@ public class PlayerMovement
     /// Đang rơi + đang ấn VÀO tường + có kỹ năng. Ghi luôn wallDir khi đúng.
     private bool ShouldWallSlide()
     {
+        if (IsInWater) return false;
         if (!owner.Abilities.Has(Ability.WallJump)) return false;
         if (IsGrounded || rb.velocity.y > 0f) return false;
         if (Mathf.Abs(horizontalInput) < 0.1f) return false;
@@ -424,6 +466,7 @@ public class PlayerMovement
     }
     public bool TryStartPound()
     {
+        if (IsInWater) return false;
         if (!owner.Abilities.Has(Ability.GroundPound)) return false;
         if (IsGrounded || state != MoveState.Normal) return false;
         if (input.MoveY >= 0f) return false;                      // phải đang giữ Xuống
@@ -450,6 +493,9 @@ public class PlayerMovement
     {
         rb.gravityScale = owner.NormalGravityScale;
         rb.drag = owner.NormalDrag;
+        swimJumpRequested = false;
+        owner.isDoubleJump = true;
+
     }
     private void StartFootStep()
     {
